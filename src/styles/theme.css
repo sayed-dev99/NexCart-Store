@@ -1,0 +1,151 @@
+/* =========================================
+   NEXCART STOREFRONT - DESIGN SYSTEM
+   Dark & Light Theme
+========================================= */
+
+/* =========================================
+   DARK THEME (DEFAULT)
+========================================= */
+
+:root {
+  color-scheme: dark;
+
+  /* Backgrounds */
+  --nc-bg-primary: #0b1220;
+  --nc-bg-secondary: #111b2e;
+  --nc-bg-card: #172338;
+  --nc-bg-elevated: #1d2b42;
+  --nc-bg-hover: #22334c;
+
+  /* Brand */
+  --nc-primary: #00b8db;
+  --nc-primary-hover: #33cbe6;
+  --nc-primary-active: #008eaa;
+  --nc-primary-soft: rgba(0, 184, 219, 0.12);
+  --nc-primary-glow: rgba(0, 184, 219, 0.25);
+
+  /* Text */
+  --nc-text-primary: #f4f7fb;
+  --nc-text-secondary: #a7b4c8;
+  --nc-text-muted: #718198;
+
+  /* Borders */
+  --nc-border: #29384f;
+  --nc-border-hover: #3b526f;
+
+  /* Status */
+  --nc-success: #22c55e;
+  --nc-warning: #f59e0b;
+  --nc-error: #ef4444;
+  --nc-info: #38bdf8;
+  --nc-discount: #f97316;
+
+  /* Shadows */
+  --nc-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+
+  --nc-shadow-lg: 0 16px 45px rgba(0, 0, 0, 0.3);
+
+  /* Theme toggle */
+  --nc-toggle-bg: #172338;
+  --nc-toggle-border: #34445d;
+  --nc-toggle-icon-bg: rgba(0, 184, 219, 0.13);
+  --nc-toggle-glow: rgba(0, 184, 219, 0.2);
+  --nc-toggle-indicator-bg: rgba(0, 184, 219, 0.12);
+
+  /* Radius */
+  --nc-radius-sm: 8px;
+  --nc-radius-md: 12px;
+  --nc-radius-lg: 18px;
+  --nc-radius-xl: 24px;
+  --nc-radius-full: 999px;
+
+  /* Transitions */
+  --nc-transition-fast: 150ms ease;
+  --nc-transition: 220ms ease;
+  --nc-transition-smooth: 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================
+   LIGHT THEME
+========================================= */
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Backgrounds */
+  --nc-bg-primary: #f5f8fc;
+  --nc-bg-secondary: #ffffff;
+  --nc-bg-card: #ffffff;
+  --nc-bg-elevated: #edf3f8;
+  --nc-bg-hover: #e7f0f5;
+
+  /* Brand */
+  --nc-primary: #00a5c5;
+  --nc-primary-hover: #008eaa;
+  --nc-primary-active: #00748b;
+  --nc-primary-soft: rgba(0, 165, 197, 0.1);
+  --nc-primary-glow: rgba(0, 165, 197, 0.18);
+
+  /* Text */
+  --nc-text-primary: #101828;
+  --nc-text-secondary: #667085;
+  --nc-text-muted: #98a2b3;
+
+  /* Borders */
+  --nc-border: #e2e8f0;
+  --nc-border-hover: #cbd5e1;
+
+  /* Shadows */
+  --nc-shadow: 0 8px 30px rgba(16, 24, 40, 0.06);
+
+  --nc-shadow-lg: 0 16px 45px rgba(16, 24, 40, 0.1);
+
+  /* Theme toggle */
+  --nc-toggle-bg: #ffffff;
+  --nc-toggle-border: #dce5ef;
+  --nc-toggle-icon-bg: rgba(0, 165, 197, 0.1);
+  --nc-toggle-glow: rgba(0, 165, 197, 0.15);
+  --nc-toggle-indicator-bg: rgba(0, 165, 197, 0.09);
+}
+
+/* =========================================
+   GLOBAL THEME TRANSITIONS
+========================================= */
+
+html {
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--nc-bg-primary);
+  color: var(--nc-text-primary);
+
+  transition:
+    background-color var(--nc-transition),
+    color var(--nc-transition);
+}
+
+/* Optional reusable surface transition */
+
+.nc-theme-surface {
+  background-color: var(--nc-bg-card);
+  border-color: var(--nc-border);
+  color: var(--nc-text-primary);
+
+  transition:
+    background-color var(--nc-transition),
+    border-color var(--nc-transition),
+    color var(--nc-transition),
+    box-shadow var(--nc-transition);
+}
+
+/* Selection */
+
+::selection {
+  background: var(--nc-primary-soft);
+  color: var(--nc-primary);
+}
