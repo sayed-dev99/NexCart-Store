@@ -15,6 +15,7 @@ import ResetPasswordPage from "../pages/auth_pages/ResetPasswordPage";
 // Storefront Pages
 import HomePage from "../pages/storefront_pages/HomePage";
 import ShopPage from "../pages/storefront_pages/ShopPage";
+import ProductDetailsPage from "../pages/storefront_pages/ProductDetailsPage";
 
 // Account Pages
 import CartPage from "../pages/account_pages/CartPage";
@@ -22,6 +23,7 @@ import WishlistPage from "../pages/account_pages/WishlistPage";
 import OrdersPage from "../pages/account_pages/OrdersPage";
 import ProfilePage from "../pages/account_pages/ProfilePage";
 import CheckOutPage from "../pages/account_pages/CheckOutPage";
+import OrderDetailsPage from "../pages/account_pages/OrderDetailsPage";
 
 // Information Pages
 import ContactPage from "../pages/info_pages/ContactPage";
@@ -40,6 +42,7 @@ const AppRoutes = () => {
         {/* Public Pages - Everyone Can Access */}
         <Route path={ROUTES.HOME} element={<HomePage />} />
         <Route path={ROUTES.SHOP} element={<ShopPage />} />
+        <Route path={ROUTES.PRODUCT_DETAILS} element={<ProductDetailsPage />} />
 
         {/* Information Pages - Everyone Can Access */}
         <Route path={ROUTES.INFO.CONTACT} element={<ContactPage />} />
@@ -52,6 +55,7 @@ const AppRoutes = () => {
           <Route path={ROUTES.ACCOUNT.CART} element={<CartPage />} />
           <Route path={ROUTES.ACCOUNT.WISHLIST} element={<WishlistPage />} />
           <Route path={ROUTES.ACCOUNT.ORDERS} element={<OrdersPage />} />
+          <Route path={ROUTES.ORDER_DETAILS} element={<OrderDetailsPage />} />
           <Route path={ROUTES.ACCOUNT.PROFILE} element={<ProfilePage />} />
           <Route path={ROUTES.ACCOUNT.CHECKOUT} element={<CheckOutPage />} />
         </Route>
