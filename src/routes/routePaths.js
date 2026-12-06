@@ -30,6 +30,7 @@ export const ROUTES = Object.freeze({
     PROFILE: "/profile",
     CHECKOUT: "/checkout",
     CART: "/cart",
+    ORDER_SUCCESS: "/order-success",
   },
 
   INFO: {

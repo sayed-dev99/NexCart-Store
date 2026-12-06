@@ -2,6 +2,7 @@ import { Route, Routes } from "react-router-dom";
 
 import { ROUTES } from "./routePaths";
 import MainLayout from "../layouts/MainLayout";
+import PurchaseFlowLayout from "../layouts/PurchaseFlowLayout";
 
 import ProtectedRoute from "./ProtectedRoute";
 import PublicRoute from "./PublicRoute";
@@ -18,12 +19,15 @@ import ShopPage from "../pages/storefront_pages/ShopPage";
 import ProductDetailsPage from "../pages/storefront_pages/ProductDetailsPage";
 
 // Account Pages
-import CartPage from "../pages/account_pages/CartPage";
 import WishlistPage from "../pages/account_pages/WishlistPage";
 import OrdersPage from "../pages/account_pages/OrdersPage";
 import ProfilePage from "../pages/account_pages/ProfilePage";
-import CheckOutPage from "../pages/account_pages/CheckOutPage";
 import OrderDetailsPage from "../pages/account_pages/OrderDetailsPage";
+
+// Purchase Flow Pages
+import CartPage from "../pages/purchase_pages/CartPage";
+import CheckOutPage from "../pages/purchase_pages/CheckOutPage";
+import OrderSuccessPage from "../pages/purchase_pages/OrderSuccessPage";
 
 // Information Pages
 import ContactPage from "../pages/info_pages/ContactPage";
@@ -39,12 +43,12 @@ const AppRoutes = () => {
     <Routes>
       {/* Storefront Layout */}
       <Route element={<MainLayout />}>
-        {/* Public Pages - Everyone Can Access */}
+        {/* Public Pages */}
         <Route path={ROUTES.HOME} element={<HomePage />} />
         <Route path={ROUTES.SHOP} element={<ShopPage />} />
         <Route path={ROUTES.PRODUCT_DETAILS} element={<ProductDetailsPage />} />
 
-        {/* Information Pages - Everyone Can Access */}
+        {/* Information Pages */}
         <Route path={ROUTES.INFO.CONTACT} element={<ContactPage />} />
         <Route path={ROUTES.INFO.FAQ} element={<FaqPage />} />
         <Route path={ROUTES.INFO.RETURNS} element={<ReturnsPage />} />
@@ -52,12 +56,20 @@ const AppRoutes = () => {
 
         {/* Protected Customer Pages */}
         <Route element={<ProtectedRoute />}>
-          <Route path={ROUTES.ACCOUNT.CART} element={<CartPage />} />
           <Route path={ROUTES.ACCOUNT.WISHLIST} element={<WishlistPage />} />
           <Route path={ROUTES.ACCOUNT.ORDERS} element={<OrdersPage />} />
           <Route path={ROUTES.ORDER_DETAILS} element={<OrderDetailsPage />} />
           <Route path={ROUTES.ACCOUNT.PROFILE} element={<ProfilePage />} />
-          <Route path={ROUTES.ACCOUNT.CHECKOUT} element={<CheckOutPage />} />
+
+          {/* Shared purchase journey: progress UI is rendered once by the layout. */}
+          <Route element={<PurchaseFlowLayout />}>
+            <Route path={ROUTES.ACCOUNT.CART} element={<CartPage />} />
+            <Route path={ROUTES.ACCOUNT.CHECKOUT} element={<CheckOutPage />} />
+            <Route
+              path={ROUTES.ACCOUNT.ORDER_SUCCESS}
+              element={<OrderSuccessPage />}
+            />
+          </Route>
         </Route>
       </Route>
 
