@@ -23,6 +23,7 @@ export const getProducts = async (params = {}) => {
       maxPrice: params.maxPrice,
       search: params.search,
       sort: params.sort,
+      featured: params.featured,
     }),
   });
 
@@ -33,6 +34,7 @@ export const getProducts = async (params = {}) => {
 export const searchProducts = async (params = {}) => {
   const response = await api.get("/products/search", {
     params: cleanParams({
+      name: params.name,
       search: params.search,
       category: params.category,
       subcategory: params.subcategory,

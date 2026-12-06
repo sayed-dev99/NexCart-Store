@@ -1,12 +1,12 @@
 # NexCart API layer
 
-The API layer provides small customer-facing services over the shared Axios client. Every service returns `response.data`, leaves UI notifications to components, and uses the backend's HttpOnly cookie authentication through `withCredentials: true`.
+The API layer provides small customer-facing services over the shared Axios client. Every service returns `response.data`, leaves UI notifications to components, and uses the JWT bearer authentication configured by `axios.js`.
 
 ## Files
 
 | File          | Responsibility                                                |
 | ------------- | ------------------------------------------------------------- |
-| `axios.js`    | Base URL, JSON headers, timeout, and cookie transport         |
+| `axios.js`    | Base URL, JSON headers, timeout, and JWT bearer transport    |
 | `auth.js`     | Registration, login, logout, current user, and password reset |
 | `users.js`    | Authenticated profile update                                  |
 | `products.js` | Public product catalogue, search, and product details         |
@@ -21,11 +21,12 @@ Set `VITE_API_BASE_URL` in `.env.local`:
 
 ```env
 VITE_API_BASE_URL=put_your_api_here
+VITE_PUBLIC_APP_URL=https://your-public-storefront.example.com/nexcart-storefront
 ```
 
-The client trims trailing slashes, uses a 15-second timeout, sends JSON headers, and sets `withCredentials: true`. The browser/backend must support credentialed cross-origin requests with compatible CORS, `SameSite`, and `Secure` cookie settings. Tokens are never stored in Web Storage, and HttpOnly cookies are never read by JavaScript.
+The client trims trailing slashes, uses a 15-second timeout, sends JSON headers, and attaches the JWT stored under `nexcart-auth-token` as a bearer token. `VITE_PUBLIC_APP_URL` is optional and is used only when generating share links; otherwise the deployed origin and Vite base path are used.
 
-All authenticated Swagger operations accept the backend's bearer or cookie security schemes. This implementation uses the existing cookie strategy; it does not add a token header or refresh mechanism.
+All authenticated Swagger operations are called with the bearer token supplied by the existing auth context. No admin-only endpoint or address API is exposed by these services.
 
 ## Exported operations and Swagger contracts
 
@@ -158,6 +159,10 @@ await clearWishlist();
 ```
 
 The routes are `GET /wishlists/my`, `POST /wishlists/add/:productId`, `DELETE /wishlists/remove/:productId`, and `DELETE /wishlists/clear`. The populated wishlist response contains `{ success, totalProducts, wishlist }`.
+
+### Product actions and sharing
+
+Wishlist and cart actions are exposed through shared UI components backed by the services above. Product sharing is intentionally client-side because Swagger does not define a sharing endpoint: `ShareProductButton` builds the real `/product/:productId` route and supports clipboard copy, WhatsApp, Facebook, and the browser's native share sheet. Set `VITE_PUBLIC_APP_URL` when the public storefront origin differs from the current browser origin.
 
 ## Error handling
 
