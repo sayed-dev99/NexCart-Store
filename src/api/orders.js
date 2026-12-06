@@ -17,10 +17,30 @@ const cleanParams = (params = {}) =>
     ),
   );
 
+export const ORDER_PAYMENT_METHODS = Object.freeze([
+  "cash",
+  "stripe",
+  "paypal",
+  "paymob",
+]);
+
 /** Place an order from the authenticated customer's cart. POST /orders */
 export const placeOrder = async (orderData) => {
   requireObject(orderData, "Order data");
   requireObject(orderData.shippingAddress, "Shipping address");
+
+  if (
+    orderData.paymentMethod !== undefined &&
+    !ORDER_PAYMENT_METHODS.includes(orderData.paymentMethod)
+  ) {
+    throw new Error(
+      `Payment method must be one of: ${ORDER_PAYMENT_METHODS.join(", ")}.`,
+    );
+  }
+
+  if (import.meta.env.DEV) {
+    console.debug("[Orders API] Forwarding payment method:", orderData.paymentMethod);
+  }
 
   const response = await api.post("/orders", {
     shippingAddress: orderData.shippingAddress,

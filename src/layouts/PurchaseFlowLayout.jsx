@@ -1,5 +1,5 @@
 import { Outlet, useLocation } from "react-router-dom";
-// import PurchaseProgress from "../components/purchase-flow/PurchaseProgress";
+import PurchaseProgress from "../components/purchase-flow/PurchaseProgress";
 import { ROUTES } from "../routes/routePaths";
 
 const PurchaseFlowLayout = () => {
