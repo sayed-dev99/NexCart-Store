@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { toast } from "react-toastify";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -18,6 +18,8 @@ import CartItem from "../../components/cart/CartItem";
 import CartSummary from "../../components/cart/CartSummary";
 import CartEmptyState from "../../components/cart/CartEmptyState";
 import RecentlyViewed from "../../components/cart/RecentlyViewed";
+
+import ConfirmCartAction from "../../components/cart/ConfirmCartAction";
 
 const CartPage = () => {
   const navigate = useNavigate();
@@ -40,6 +42,8 @@ const CartPage = () => {
   } = useCart();
 
   const [isClearing, setIsClearing] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState(null);
+  const deleteLock = useRef(false);
   const [isApplyingCoupon, setIsApplyingCoupon] = useState(false);
   const [isRemovingCoupon, setIsRemovingCoupon] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -49,21 +53,27 @@ const CartPage = () => {
 
   const isEmpty = items.length === 0;
 
-  // Clear cart
-  const handleClearCart = async () => {
-    if (!items.length || isClearing) return;
+  const handleClearCart = () => {
+    if (items.length && !deleteLock.current) setPendingDelete({ type: "clear" });
+  };
 
-    const confirmed = window.confirm(
-      "Are you sure you want to remove all products from your cart?",
-    );
+  const requestRemove = (productId) => {
+    if (!deleteLock.current) setPendingDelete({ type: "remove", productId });
+  };
 
-    if (!confirmed) return;
-
+  const confirmDelete = async () => {
+    if (!pendingDelete || deleteLock.current) return;
+    deleteLock.current = true;
     setIsClearing(true);
-
     try {
-      await clearCart();
+      const success = pendingDelete.type === "clear"
+        ? await clearCart()
+        : await removeFromCart(pendingDelete.productId);
+      if (success) setPendingDelete(null);
+    } catch {
+      toast.error("Could not update your cart. Please try again.");
     } finally {
+      deleteLock.current = false;
       setIsClearing(false);
     }
   };
@@ -351,7 +361,7 @@ const CartPage = () => {
                   key={item._id}
                   item={item}
                   onUpdateQuantity={updateQuantity}
-                  onRemove={removeFromCart}
+                  onRemove={requestRemove}
                   onSaveForLater={handleSaveForLater}
                 />
               ))}
@@ -451,6 +461,18 @@ const CartPage = () => {
             </div>
           </div>
         </>
+      )}
+
+      {pendingDelete && (
+        <ConfirmCartAction
+          title={pendingDelete.type === "clear" ? "Empty cart?" : "Remove product?"}
+          message={pendingDelete.type === "clear"
+            ? "All products will be removed from your cart."
+            : "This product will be removed from your cart."}
+          busy={isClearing}
+          onCancel={() => { if (!deleteLock.current) setPendingDelete(null); }}
+          onConfirm={confirmDelete}
+        />
       )}
 
       {/* Recently viewed products */}
