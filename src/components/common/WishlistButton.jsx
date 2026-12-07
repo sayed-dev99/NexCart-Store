@@ -1,7 +1,7 @@
 import { Heart, LoaderCircle } from "lucide-react";
 
 import { useWishlist } from "../../context/WishlistContext";
-import { useFlyingProduct } from "../../context/FlyingProductContext";
+import { useFlyingProduct } from "../../hooks/useFlyingProduct";
 
 const sizes = {
   sm: "h-9 w-9",

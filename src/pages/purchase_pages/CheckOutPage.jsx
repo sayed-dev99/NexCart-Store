@@ -3,8 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { ArrowLeft, LockKeyhole, ShoppingBag } from "lucide-react";
 
-import { useAuth } from "../../context/AuthContext";
-import { useCart } from "../../context/CartContext";
+import { useAuth } from "../../hooks/useAuth";
+import { useCart } from "../../hooks/useCart";
 
 import { ORDER_PAYMENT_METHODS, placeOrder } from "../../api/orders";
 import { calculateCartPricing } from "../../utils/cartPricing";

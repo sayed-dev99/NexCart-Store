@@ -1,11 +1,15 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Pencil, Save, UserRound, X } from "lucide-react";
 import ProfileField from "./ProfileField";
 
 const PersonalInfoSection = ({ profile, onSave }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState(profile);
-  useEffect(() => setFormData(profile), [profile]);
+  const [previousProfile, setPreviousProfile] = useState(profile);
+  if (profile !== previousProfile) {
+    setPreviousProfile(profile);
+    setFormData(profile);
+  }
 
   const handleChange = (event) =>
     setFormData((current) => ({

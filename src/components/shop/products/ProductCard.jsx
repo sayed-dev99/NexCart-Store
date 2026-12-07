@@ -96,16 +96,13 @@ const ProductCard = ({ product }) => {
 
   const productUrl = `/product/${product._id}`;
   const productId = String(product._id);
-  const cardTransitionName = `product-card-${productId}`;
   const imageTransitionName = `product-image-${productId}`;
+  const cardTransitionName = `product-card-${productId}`;
 
   const transitionStyle = {
     viewTransitionName: cardTransitionName,
   };
 
-  const imageTransitionStyle = {
-    viewTransitionName: imageTransitionName,
-  };
   return (
     <article
       style={transitionStyle}

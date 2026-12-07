@@ -1,13 +1,11 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useMemo,
   useState,
 } from "react";
 
-const ThemeContext = createContext(null);
+import { ThemeContext } from "./ThemeContextValue";
 
 const isValidTheme = (theme) => theme === "dark" || theme === "light";
 
@@ -76,12 +74,3 @@ export const ThemeProvider = ({
 };
 
 // Custom hook.
-export const useTheme = () => {
-  const context = useContext(ThemeContext);
-
-  if (!context) {
-    throw new Error("useTheme must be used inside a ThemeProvider");
-  }
-
-  return context;
-};

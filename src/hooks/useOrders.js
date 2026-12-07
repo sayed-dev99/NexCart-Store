@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 
 import { cancelMyOrder, getMyOrders } from "../api/orders";
@@ -23,17 +23,23 @@ const useOrders = () => {
   const [error, setError] = useState("");
   const [cancellingId, setCancellingId] = useState(null);
 
-  const fetchOrders = useCallback(async () => {
+  const requestVersion = useRef(0);
+  const queryKey = `${page}:${status}`;
+  const [previousQueryKey, setPreviousQueryKey] = useState(queryKey);
+  if (queryKey !== previousQueryKey) {
+    setPreviousQueryKey(queryKey);
     setLoading(true);
     setError("");
+  }
 
-    try {
-      const response = await getMyOrders({
+  const fetchOrders = useCallback(() => {
+    const version = ++requestVersion.current;
+    return getMyOrders({
         page,
         limit: PAGE_SIZE,
         ...(status !== "all" ? { status } : {}),
-      });
-
+      }).then((response) => {
+      if (version !== requestVersion.current) return;
       const orders = Array.isArray(response?.orders) ? response.orders : [];
 
       const total = Number(response?.total) || 0;
@@ -45,20 +51,22 @@ const useOrders = () => {
         currentPage: Number(response?.currentPage) || page,
         totalPages,
       });
-    } catch (err) {
+    }).catch((err) => {
+      if (version !== requestVersion.current) return;
       const message =
         err.response?.data?.message ||
         "We couldn't load your orders. Please try again.";
 
       setError(message);
       setData(INITIAL_STATE);
-    } finally {
-      setLoading(false);
-    }
+    }).finally(() => {
+      if (version === requestVersion.current) setLoading(false);
+    });
   }, [page, status]);
 
   useEffect(() => {
     fetchOrders();
+    return () => { requestVersion.current += 1; };
   }, [fetchOrders]);
 
   const changeStatus = (nextStatus) => {
@@ -88,7 +96,7 @@ const useOrders = () => {
     }
   };
 
-  const retry = () => fetchOrders();
+  const retry = () => { setLoading(true); setError(""); return fetchOrders(); };
 
   return {
     orders: data.orders,

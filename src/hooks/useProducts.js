@@ -69,22 +69,24 @@ export const useProducts = ({
 
   const normalizedTags = Array.isArray(tags) ? tags.join(",") : tags;
 
+  const queryKey = JSON.stringify([page, limit, name, search, category, subcategory, brand, normalizedTags, minPrice, maxPrice, sort, enabled, refreshKey]);
+  const [previousQueryKey, setPreviousQueryKey] = useState(queryKey);
+  if (queryKey !== previousQueryKey) {
+    setPreviousQueryKey(queryKey);
+    setIsLoading(enabled);
+    setError(null);
+  }
+
   const refetch = useCallback(() => {
     setRefreshKey((current) => current + 1);
   }, []);
 
   useEffect(() => {
-    if (!enabled) {
-      setIsLoading(false);
-      return undefined;
-    }
+    if (!enabled) return undefined;
 
     let ignore = false;
 
     const fetchProducts = async () => {
-      setIsLoading(true);
-      setError(null);
-
       try {
         const params = {
           page,

@@ -12,6 +12,8 @@ import {
   setDefaultUserAddress,
 } from "../../services/addressService";
 
+import { getStoredAddresses, normalizeAddresses } from "../../utils/addressStorage";
+
 import { MESSAGES } from "../../constants/messages";
 import { notify } from "../../utils/notifications";
 
@@ -24,36 +26,28 @@ const emptyAddress = {
   defaultAddress: false,
 };
 
-const AddressSection = ({ addresses = [], userId }) => {
-  const [userAddresses, setUserAddresses] = useState([]);
+const AddressSection = (props) => <AddressSectionContent key={props.userId || "anonymous"} {...props} />;
+const AddressSectionContent = ({ addresses = [], userId }) => {
+  const [initial] = useState(() => {
+    try { return { addresses: userId ? (getStoredAddresses(userId) ?? normalizeAddresses(addresses)) : [], error: null }; }
+    catch (error) { return { addresses: [], error }; }
+  });
+  const [userAddresses, setUserAddresses] = useState(initial.addresses);
   const [editingId, setEditingId] = useState(null);
   const [formData, setFormData] = useState(emptyAddress);
-  const [isLoading, setIsLoading] = useState(true);
+  const isLoading = false;
   const [isSaving, setIsSaving] = useState(false);
 
-  // Load the current user's addresses.
-  // Existing LocalStorage data takes priority over API data.
   useEffect(() => {
-    if (!userId) {
-      setUserAddresses([]);
-      setIsLoading(false);
+    if (initial.error) {
+      notify.error(initial.error.message || MESSAGES.ADDRESS.STORAGE_FAILED);
       return;
     }
-
-    try {
-      setIsLoading(true);
-
-      const savedAddresses = getUserAddresses(userId, addresses);
-
-      setUserAddresses(savedAddresses);
-    } catch (error) {
-      console.error("Address initialization failed:", error);
-
-      notify.error(error.message || MESSAGES.ADDRESS.STORAGE_FAILED);
-    } finally {
-      setIsLoading(false);
+    if (userId) {
+      try { getUserAddresses(userId, initial.addresses); }
+      catch (error) { notify.error(error.message || MESSAGES.ADDRESS.STORAGE_FAILED); }
     }
-  }, [userId, addresses]);
+  }, [initial, userId]);
 
   const openNew = () => {
     setFormData({

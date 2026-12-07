@@ -51,11 +51,13 @@ const ShopPage = () => {
 
   // Keep the shop search synchronized when the navbar navigates to
   // /shop?search=... or when the URL search parameter changes.
-  useEffect(() => {
+  const [previousSearch, setPreviousSearch] = useState(urlSearch);
+  if (urlSearch !== previousSearch) {
+    setPreviousSearch(urlSearch);
     setSearchInput(urlSearch);
     setDebouncedSearch(urlSearch);
     setPage(1);
-  }, [urlSearch]);
+  }
 
   // Debounce searches typed directly into the shop search field.
   useEffect(() => {
@@ -67,9 +69,12 @@ const ShopPage = () => {
     return () => window.clearTimeout(timeoutId);
   }, [searchInput]);
 
-  useEffect(() => {
+  const filterKey = JSON.stringify([selectedCategory, minPrice, maxPrice, sort]);
+  const [previousFilterKey, setPreviousFilterKey] = useState(filterKey);
+  if (filterKey !== previousFilterKey) {
+    setPreviousFilterKey(filterKey);
     setPage(1);
-  }, [selectedCategory, minPrice, maxPrice, sort]);
+  }
 
   const { products, pagination, isLoading, error, refetch } = useProducts({
     search: debouncedSearch,
@@ -82,7 +87,11 @@ const ShopPage = () => {
   });
 
   // Keep discovered categories available while users switch between filters.
-  useEffect(() => {
+  const [previousProducts, setPreviousProducts] = useState(null);
+  const [previousCategory, setPreviousCategory] = useState(null);
+  if (products !== previousProducts || selectedCategory !== previousCategory) {
+    setPreviousProducts(products);
+    setPreviousCategory(selectedCategory);
     setAvailableCategories((current) => {
       const unique = new Map(
         current.map((category) => [category.value, category]),
@@ -104,7 +113,7 @@ const ShopPage = () => {
         a.label.localeCompare(b.label),
       );
     });
-  }, [products, selectedCategory]);
+  }
 
   const categories = availableCategories;
 

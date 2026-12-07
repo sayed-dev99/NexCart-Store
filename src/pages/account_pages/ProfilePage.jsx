@@ -13,7 +13,7 @@ import {
   WalletCards,
 } from "lucide-react";
 
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../hooks/useAuth";
 import { ROUTES } from "../../routes/routePaths";
 import { formatMemberSince } from "../../data/profile";
 

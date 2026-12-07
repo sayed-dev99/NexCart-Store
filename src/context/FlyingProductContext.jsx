@@ -1,14 +1,12 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useRef,
   useState,
 } from "react";
 import { createPortal } from "react-dom";
 
-const FlyingProductContext = createContext(null);
+import { FlyingProductContext } from "./FlyingProductContextValue";
 
 const ANIMATION_DURATION = 850;
 
@@ -37,8 +35,6 @@ const FlyingImage = ({ animation, onComplete }) => {
     const endX = end.left + end.width / 2;
     const endY = end.top + end.height / 2;
 
-    const deltaX = endX - startX;
-    const deltaY = endY - startY;
 
     // Curve the path upward so the movement is clearly visible.
     const controlX = (startX + endX) / 2 - 65;
@@ -168,16 +164,4 @@ export const FlyingProductProvider = ({ children }) => {
         )}
     </FlyingProductContext.Provider>
   );
-};
-
-export const useFlyingProduct = () => {
-  const context = useContext(FlyingProductContext);
-
-  if (!context) {
-    throw new Error(
-      "useFlyingProduct must be used inside FlyingProductProvider.",
-    );
-  }
-
-  return context;
 };

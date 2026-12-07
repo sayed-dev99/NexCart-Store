@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Check, LoaderCircle, ShoppingCart, XCircle } from "lucide-react";
 
-import { useCart } from "../../context/CartContext";
-import { useFlyingProduct } from "../../context/FlyingProductContext";
+import { useCart } from "../../hooks/useCart";
+import { useFlyingProduct } from "../../hooks/useFlyingProduct";
 
 const getProductImage = (product) => {
   const firstImage = product?.images?.[0];
