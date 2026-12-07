@@ -177,30 +177,22 @@ const ShareProductButton = ({ product, className = "", size = "md" }) => {
     {
       label: "Copy link",
       icon: copied ? Check : Copy,
-      onClick: handleCopy,
+      action: "copy",
     },
     {
       label: "WhatsApp",
       icon: MessageCircle,
-      onClick: () =>
-        openShareWindow(
-          `https://wa.me/?text=${encodeURIComponent(`${title} ${productUrl}`)}`,
-        ),
+      url: `https://wa.me/?text=${encodeURIComponent(`${title} ${productUrl}`)}`,
     },
     {
       label: "Facebook",
       icon: ExternalLink,
-      onClick: () =>
-        openShareWindow(
-          `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
-            productUrl,
-          )}`,
-        ),
+      url: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(productUrl)}`,
     },
     {
       label: "More options",
       icon: Link2,
-      onClick: handleNativeShare,
+      action: "native",
     },
   ];
 
@@ -263,7 +255,11 @@ const ShareProductButton = ({ product, className = "", size = "md" }) => {
               <button
                 key={item.label}
                 type="button"
-                onClick={item.onClick}
+                onClick={() => {
+                  if (item.action === "copy") handleCopy();
+                  else if (item.action === "native") handleNativeShare();
+                  else openShareWindow(item.url);
+                }}
                 className={`
                   flex w-full items-center gap-3
                   rounded-lg px-3 py-2.5

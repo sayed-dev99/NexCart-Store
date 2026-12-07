@@ -1,7 +1,5 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useMemo,
   useState,
@@ -17,10 +15,10 @@ import {
   removeCartCoupon,
   clearCart as clearCartRequest,
 } from "../api/cart";
-import { useAuth } from "./AuthContext";
+import { useAuth } from "../hooks/useAuth";
 import { MESSAGES } from "../constants/messages";
 
-const CartContext = createContext(null);
+import { CartContext } from "./CartContextValue";
 
 const EMPTY_CART = {
   items: [],
@@ -55,10 +53,16 @@ const errorMessage = (error, fallback) =>
   error?.response?.data?.message || error?.message || fallback;
 
 export const CartProvider = ({ children }) => {
+  const { user, isLoading } = useAuth();
+  const session = isLoading ? "loading" : user?._id || user?.id || user?.email || "anonymous";
+  return <CartSessionProvider key={session}>{children}</CartSessionProvider>;
+};
+
+const CartSessionProvider = ({ children }) => {
   const { isAuthenticated, isLoading: isAuthLoading } = useAuth();
 
   const [cart, setCart] = useState(EMPTY_CART);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(isAuthenticated && !isAuthLoading);
   const [error, setError] = useState(null);
   const [pendingProductIds, setPendingProductIds] = useState([]);
 
@@ -86,16 +90,15 @@ export const CartProvider = ({ children }) => {
   }, [isAuthenticated]);
 
   useEffect(() => {
-    if (isAuthLoading) return;
-
-    if (!isAuthenticated) {
-      setCart(EMPTY_CART);
-      setError(null);
-      return;
-    }
-
-    refreshCart().catch(() => {});
-  }, [isAuthenticated, isAuthLoading, refreshCart]);
+    if (isAuthLoading || !isAuthenticated) return undefined;
+    let active = true;
+    getMyCart().then((response) => {
+      if (active) setCart(normalizeCart(response));
+    }).catch((requestError) => {
+      if (active) setError(errorMessage(requestError, MESSAGES.CART.LOAD_FAILED));
+    }).finally(() => { if (active) setIsLoading(false); });
+    return () => { active = false; };
+  }, [isAuthenticated, isAuthLoading]);
 
   const markPending = (productId, pending) => {
     const id = String(productId);
@@ -264,10 +267,4 @@ export const CartProvider = ({ children }) => {
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
-};
-
-export const useCart = () => {
-  const context = useContext(CartContext);
-  if (!context) throw new Error("useCart must be used inside CartProvider.");
-  return context;
 };

@@ -1,7 +1,5 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useMemo,
   useState,
@@ -15,7 +13,7 @@ import {
 import { updateUserProfile } from "../api/users";
 import { AUTH_TOKEN_KEY } from "../api/axios";
 
-const AuthContext = createContext(null);
+import { AuthContext } from "./AuthContextValue";
 
 const getResponseUser = (response) =>
   response?.user ?? response?.data?.user ?? response?.data?.data?.user ?? null;
@@ -32,7 +30,7 @@ const clearStoredSession = () => {
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(() => Boolean(window.localStorage.getItem(AUTH_TOKEN_KEY)));
 
   const checkAuth = useCallback(async () => {
     const token = window.localStorage.getItem(AUTH_TOKEN_KEY);
@@ -125,8 +123,22 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   useEffect(() => {
-    checkAuth();
-  }, [checkAuth]);
+    if (!window.localStorage.getItem(AUTH_TOKEN_KEY)) return undefined;
+    let active = true;
+    getCurrentUser().then((response) => {
+      if (!active) return;
+      const authenticatedUser = getResponseUser(response);
+      if (!authenticatedUser) throw new Error("The server did not return the authenticated user.");
+      setUser(authenticatedUser);
+    }).catch((error) => {
+      if (!active) return;
+      if (error.response?.status === 401 || error.response?.status === 403) {
+        clearStoredSession();
+        setUser(null);
+      }
+    }).finally(() => { if (active) setIsLoading(false); });
+    return () => { active = false; };
+  }, []);
 
   const value = useMemo(
     () => ({
@@ -142,14 +154,4 @@ export const AuthProvider = ({ children }) => {
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-};
-
-export const useAuth = () => {
-  const context = useContext(AuthContext);
-
-  if (!context) {
-    throw new Error("useAuth must be used inside an AuthProvider.");
-  }
-
-  return context;
 };

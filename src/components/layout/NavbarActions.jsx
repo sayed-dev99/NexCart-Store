@@ -1,7 +1,7 @@
 import { Heart, ShoppingCart } from "lucide-react";
 
 import DarkMode from "../DarkMode/DarkMode";
-import { useCart } from "../../context/CartContext";
+import { useCart } from "../../hooks/useCart";
 import { useWishlist } from "../../context/WishlistContext";
 import NavbarActionButton from "./navbar/NavbarActionButton";
 import ProfileMenu from "./navbar/ProfileMenu";

@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { toast } from "react-toastify";
-import { useCart } from "../../context/CartContext";
+import { useCart } from "../../hooks/useCart";
 import ConfirmWishlistAction from "../../components/wishlist/ConfirmWishlistAction";
 import { moveWishlistProduct } from "../../utils/moveWishlistProduct";
 import { Heart, RefreshCw, ShoppingBag } from "lucide-react";

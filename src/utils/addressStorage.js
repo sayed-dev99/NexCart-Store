@@ -17,7 +17,7 @@ const getStorageKey = (userId) => {
   return `${STORAGE_PREFIX}-${userId}`;
 };
 
-const normalizeAddresses = (addresses = []) => {
+export const normalizeAddresses = (addresses = []) => {
   if (!Array.isArray(addresses)) {
     throw new Error("Addresses must be provided as an array.");
   }
@@ -63,6 +63,7 @@ export const getStoredAddresses = (userId) => {
     console.error("Unable to read saved addresses:", error);
     throw new Error(
       "Your saved addresses could not be read. Please check your browser storage.",
+      { cause: error },
     );
   }
 };
@@ -106,6 +107,7 @@ export const saveStoredAddresses = (userId, addresses) => {
     console.error("Unable to save addresses:", error);
     throw new Error(
       "Your addresses could not be saved. Browser storage may be full or unavailable.",
+      { cause: error },
     );
   }
 };

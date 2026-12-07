@@ -1,5 +1,5 @@
-import { Link, NavLink } from "react-router-dom";
-import { Home, ArrowLeft } from "lucide-react";
+import { NavLink } from "react-router-dom";
+import { Home } from "lucide-react";
 import { ROUTES } from "../routes/routePaths";
 
 const NotFoundPage = () => {

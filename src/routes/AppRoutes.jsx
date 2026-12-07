@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
 
 import { ROUTES } from "./routePaths";
@@ -8,38 +9,39 @@ import ProtectedRoute from "./ProtectedRoute";
 import PublicRoute from "./PublicRoute";
 
 // Authentication Pages
-import LoginPage from "../pages/auth_pages/LoginPage";
-import RegisterPage from "../pages/auth_pages/RegisterPage";
-import ForgotPasswordPage from "../pages/auth_pages/ForgotPasswordPage";
-import ResetPasswordPage from "../pages/auth_pages/ResetPasswordPage";
+const LoginPage = lazy(() => import("../pages/auth_pages/LoginPage"));
+const RegisterPage = lazy(() => import("../pages/auth_pages/RegisterPage"));
+const ForgotPasswordPage = lazy(() => import("../pages/auth_pages/ForgotPasswordPage"));
+const ResetPasswordPage = lazy(() => import("../pages/auth_pages/ResetPasswordPage"));
 
 // Storefront Pages
-import HomePage from "../pages/storefront_pages/HomePage";
-import ShopPage from "../pages/storefront_pages/ShopPage";
-import ProductDetailsPage from "../pages/storefront_pages/ProductDetailsPage";
+const HomePage = lazy(() => import("../pages/storefront_pages/HomePage"));
+const ShopPage = lazy(() => import("../pages/storefront_pages/ShopPage"));
+const ProductDetailsPage = lazy(() => import("../pages/storefront_pages/ProductDetailsPage"));
 
 // Account Pages
-import WishlistPage from "../pages/account_pages/WishlistPage";
-import OrdersPage from "../pages/account_pages/OrdersPage";
-import ProfilePage from "../pages/account_pages/ProfilePage";
-import OrderDetailsPage from "../pages/account_pages/OrderDetailsPage";
+const WishlistPage = lazy(() => import("../pages/account_pages/WishlistPage"));
+const OrdersPage = lazy(() => import("../pages/account_pages/OrdersPage"));
+const ProfilePage = lazy(() => import("../pages/account_pages/ProfilePage"));
+const OrderDetailsPage = lazy(() => import("../pages/account_pages/OrderDetailsPage"));
 
 // Purchase Flow Pages
-import CartPage from "../pages/purchase_pages/CartPage";
-import CheckOutPage from "../pages/purchase_pages/CheckOutPage";
-import OrderSuccessPage from "../pages/purchase_pages/OrderSuccessPage";
+const CartPage = lazy(() => import("../pages/purchase_pages/CartPage"));
+const CheckOutPage = lazy(() => import("../pages/purchase_pages/CheckOutPage"));
+const OrderSuccessPage = lazy(() => import("../pages/purchase_pages/OrderSuccessPage"));
 
 // Information Pages
-import ContactPage from "../pages/info_pages/ContactPage";
-import FaqPage from "../pages/info_pages/FaqPage";
-import ReturnsPage from "../pages/info_pages/ReturnsPage";
-import ShippingPage from "../pages/info_pages/ShippingPage";
+const ContactPage = lazy(() => import("../pages/info_pages/ContactPage"));
+const FaqPage = lazy(() => import("../pages/info_pages/FaqPage"));
+const ReturnsPage = lazy(() => import("../pages/info_pages/ReturnsPage"));
+const ShippingPage = lazy(() => import("../pages/info_pages/ShippingPage"));
 
 // Fallback Page
-import NotFoundPage from "../pages/NotFoundPage";
+const NotFoundPage = lazy(() => import("../pages/NotFoundPage"));
 
 const AppRoutes = () => {
   return (
+    <Suspense fallback={<div role="status" className="p-8 text-center">Loading page…</div>}>
     <Routes>
       {/* Storefront Layout */}
       <Route element={<MainLayout />}>
@@ -90,6 +92,7 @@ const AppRoutes = () => {
       {/* Fallback */}
       <Route path={ROUTES.NOT_FOUND} element={<NotFoundPage />} />
     </Routes>
+    </Suspense>
   );
 };
 

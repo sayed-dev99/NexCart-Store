@@ -5,7 +5,6 @@ import ProfileActions from "./ProfileActions";
 const ProfileContent = ({
   profile,
   onProfileSave,
-  onAddressesChange,
   onLogout,
   isLoggingOut,
 }) => (

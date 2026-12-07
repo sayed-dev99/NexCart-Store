@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { MapPin, Save, X } from "lucide-react";
 
 const EMPTY_FORM = {
@@ -26,7 +26,9 @@ const CheckoutAddressForm = ({ initialAddress, onSave, onCancel }) => {
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
 
-  useEffect(() => {
+  const [previousAddress, setPreviousAddress] = useState(undefined);
+  if (initialAddress !== previousAddress) {
+    setPreviousAddress(initialAddress);
     if (initialAddress) {
       setForm({
         country: initialAddress.country || "Egypt",
@@ -41,7 +43,7 @@ const CheckoutAddressForm = ({ initialAddress, onSave, onCancel }) => {
     }
 
     setErrors({});
-  }, [initialAddress]);
+  }
 
   const handleChange = (event) => {
     const { name, value, checked, type } = event.target;

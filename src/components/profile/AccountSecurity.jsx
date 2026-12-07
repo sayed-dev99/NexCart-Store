@@ -1,7 +1,7 @@
 import { ArrowRight, KeyRound, ShieldCheck } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "../../routes/routePaths";
-const AccountSecurity = ({ isVerified }) => {
+const AccountSecurity = () => {
   const navigate = useNavigate();
   return (
     <section

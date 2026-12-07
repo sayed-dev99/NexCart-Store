@@ -6,7 +6,7 @@ import SearchBar from "./SearchBar";
 import NavbarActions from "./NavbarActions";
 import MobileMenu from "./MobileMenu";
 import navigationLinks from "../../data/navigationLinks";
-import { useCart } from "../../context/CartContext";
+import { useCart } from "../../hooks/useCart";
 import { useWishlist } from "../../context/WishlistContext";
 
 const Navbar = () => {

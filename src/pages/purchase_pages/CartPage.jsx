@@ -11,7 +11,7 @@ import {
   Truck,
 } from "lucide-react";
 
-import { useCart } from "../../context/CartContext";
+import { useCart } from "../../hooks/useCart";
 import { useWishlist } from "../../context/WishlistContext";
 
 import CartItem from "../../components/cart/CartItem";

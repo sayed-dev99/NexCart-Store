@@ -19,7 +19,7 @@ import {
   clearWishlist as clearWishlistRequest,
 } from "../api/wishlist";
 
-import { useAuth } from "./AuthContext";
+import { useAuth } from "../hooks/useAuth";
 import { MESSAGES } from "../constants/messages";
 import { getWishlistProductId } from "../utils/wishlist";
 
@@ -81,12 +81,17 @@ const getErrorMessage = (error, fallback) =>
   error?.response?.data?.message || error?.message || fallback;
 
 export const WishlistProvider = ({ children }) => {
-  const { isAuthenticated, isLoading: isAuthLoading, user } = useAuth();
+  const { user, isLoading } = useAuth();
+  const session = isLoading ? "loading" : user?._id || user?.id || user?.email || "anonymous";
+  return <WishlistSessionProvider key={session}>{children}</WishlistSessionProvider>;
+};
 
-  const sessionKey = user?._id || user?.id || user?.email || "anonymous";
+const WishlistSessionProvider = ({ children }) => {
+  const { isAuthenticated, isLoading: isAuthLoading } = useAuth();
+
 
   const [products, setProducts] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(isAuthenticated && !isAuthLoading);
   const [error, setError] = useState(null);
   const [pendingIds, setPendingIds] = useState([]);
 
@@ -167,40 +172,15 @@ export const WishlistProvider = ({ children }) => {
   }, [isAuthenticated, updateProducts]);
 
   useEffect(() => {
-    if (isAuthLoading) return undefined;
-
-    // Invalidate requests from a previous session.
-    requestVersion.current += 1;
-    pendingRef.current = new Set();
-    setPendingIds([]);
-    updateProducts([]);
-    setError(null);
-
-    if (!isAuthenticated) {
-      setIsLoading(false);
-      return undefined;
-    }
-
-    let cancelled = false;
-
-    refreshWishlist().catch(() => {
-      // The context stores the error for the Wishlist page.
-    });
-
-    return () => {
-      cancelled = true;
-
-      if (cancelled) {
-        requestVersion.current += 1;
-      }
-    };
-  }, [
-    isAuthenticated,
-    isAuthLoading,
-    sessionKey,
-    refreshWishlist,
-    updateProducts,
-  ]);
+    if (isAuthLoading || !isAuthenticated) return undefined;
+    const version = ++requestVersion.current;
+    getMyWishlist().then((response) => {
+      if (version === requestVersion.current) updateProducts(normalizeWishlist(response));
+    }).catch((requestError) => {
+      if (version === requestVersion.current) setError(getErrorMessage(requestError, MESSAGES.WISHLIST.LOAD_FAILED));
+    }).finally(() => { if (version === requestVersion.current) setIsLoading(false); });
+    return () => { requestVersion.current += 1; };
+  }, [isAuthenticated, isAuthLoading, updateProducts]);
 
   const addToWishlist = useCallback(
     async (productOrId, { silent = false } = {}) => {

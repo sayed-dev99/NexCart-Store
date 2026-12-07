@@ -15,10 +15,6 @@ const OrderSuccessPage = () => {
   const orderId = order?._id || location.state?.order?._id;
 
   useEffect(() => {
-    if (!orderId) setError("Your confirmation details are unavailable. You can still find placed orders in My Orders.");
-  }, [orderId]);
-
-  useEffect(() => {
     if (!orderId) return undefined;
     let active = true;
     const loadOrder = async () => {
@@ -41,7 +37,7 @@ const OrderSuccessPage = () => {
       <OrderSuccessHeader order={order} />
       <OrderReceipt order={order} />
       <OrderSuccessActions onViewOrders={() => navigate("/orders")} />
-    </> : <section className="rounded-3xl border border-(--nc-border) bg-(--nc-bg-card) p-8 text-center"><Package size={38} className="mx-auto text-(--nc-text-muted)"/><h1 className="mt-4 text-2xl font-black text-(--nc-text-primary)">Confirmation unavailable</h1><p className="mx-auto mt-2 max-w-md text-sm leading-6 text-(--nc-text-muted)">{error || "We couldn't find your order confirmation."}</p><Link to="/orders" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-(--nc-primary) px-5 py-3 text-sm font-extrabold text-[#071521]">View my orders <ArrowRight size={16}/></Link></section>}
+    </> : <section className="rounded-3xl border border-(--nc-border) bg-(--nc-bg-card) p-8 text-center"><Package size={38} className="mx-auto text-(--nc-text-muted)"/><h1 className="mt-4 text-2xl font-black text-(--nc-text-primary)">Confirmation unavailable</h1><p className="mx-auto mt-2 max-w-md text-sm leading-6 text-(--nc-text-muted)">{error || "Your confirmation details are unavailable. You can still find placed orders in My Orders."}</p><Link to="/orders" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-(--nc-primary) px-5 py-3 text-sm font-extrabold text-[#071521]">View my orders <ArrowRight size={16}/></Link></section>}
   </div></main>;
 };
 export default OrderSuccessPage;

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { MessageSquare, RefreshCw, Star, Trash2, X, Check } from "lucide-react";
 import { toast } from "react-toastify";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../hooks/useAuth";
 import { useProductReviews } from "../../hooks/useProductReviews";
 import { MESSAGES } from "../../constants/messages";
 import ProductReviewForm from "./ProductReviewForm";
