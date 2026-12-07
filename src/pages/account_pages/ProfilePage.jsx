@@ -123,6 +123,11 @@ const ProfilePage = () => {
         phone: updates.phone?.trim() || "",
       };
 
+      if (payload.phone.length < 7) {
+        toast.error("Phone number must be at least 7 characters.");
+        return false;
+      }
+
       // Avoid sending unchanged information.
       const changedFields = Object.fromEntries(
         Object.entries(payload).filter(

@@ -49,6 +49,8 @@ export const validateCheckoutAddress = (address, user) => {
 
   if (!user?.phone?.trim()) {
     errors.phone = "Add a phone number to your profile before checkout.";
+  } else if (user.phone.trim().length < 7) {
+    errors.phone = "Your phone number must be at least 7 characters. Please update your profile.";
   }
 
   if (!address?.country?.trim()) errors.country = "Country is required.";

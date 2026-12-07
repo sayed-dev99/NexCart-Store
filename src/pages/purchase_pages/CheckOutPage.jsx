@@ -349,7 +349,10 @@ const CheckOutPage = () => {
       console.error("Order placement failed:", error);
 
       toast.error(
-        error.response?.data?.message ||
+        error.response?.data?.errors?.find?.(
+          (message) => typeof message === "string"
+        ) ||
+          error.response?.data?.message ||
           error.message ||
           "We couldn't place your order. Please try again.",
       );
