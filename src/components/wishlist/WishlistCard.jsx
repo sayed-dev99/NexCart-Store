@@ -1,9 +1,6 @@
-import { Trash2 } from "lucide-react";
+import { Heart, Trash2 } from "lucide-react";
 
 import ProductImage from "../shop/products/ProductImage";
-import { AddToCartButton } from "../shop/products/ProductActions";
-import WishlistButton from "../common/WishlistButton";
-import { useWishlist } from "../../context/WishlistContext";
 
 const money = (value) =>
   new Intl.NumberFormat("en-EG", {
@@ -20,8 +17,7 @@ const getDiscount = (price, discountPrice) => {
     : 0;
 };
 
-const WishlistCard = ({ product }) => {
-  const { removeFromWishlist, pendingIds } = useWishlist();
+const WishlistCard = ({ product, disabled, onRemove, onMove }) => {
   const productId = String(product?._id ?? product?.id ?? "");
   const discount = getDiscount(product?.price, product?.discountPrice);
   const currentPrice = discount ? product.discountPrice : product.price;
@@ -43,7 +39,7 @@ const WishlistCard = ({ product }) => {
           )}
         </div>
         <div className="absolute right-4 top-4 z-20">
-          <WishlistButton product={product} size="sm" />
+          <button type="button" onClick={onRemove} disabled={disabled} aria-label="Remove from wishlist" className="rounded-full bg-[var(--nc-bg-card)] p-2 text-rose-500 disabled:opacity-50"><Heart size={20} fill="currentColor" /></button>
         </div>
       </div>
 
@@ -69,14 +65,15 @@ const WishlistCard = ({ product }) => {
             : "Out of stock"}
         </p>
         <div className="mt-auto flex items-center gap-2 pt-5">
-          <AddToCartButton
-            product={product}
-            className="min-w-0 flex-1 px-3 text-xs sm:text-sm"
-          />
+          <button type="button" onClick={onMove}
+            disabled={disabled || !(Number(product?.stock) > 0)}
+            className="h-12 min-w-0 flex-1 rounded-xl bg-[var(--nc-primary)] px-3 text-sm font-bold text-white disabled:opacity-50">
+            Move to cart
+          </button>
           <button
             type="button"
-            onClick={() => removeFromWishlist(productId)}
-            disabled={pendingIds.includes(productId)}
+            onClick={onRemove}
+            disabled={disabled}
             aria-label={`Remove ${product?.name || "product"} from wishlist`}
             title="Remove from wishlist"
             className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-[var(--nc-border)] text-[var(--nc-text-muted)] transition hover:border-rose-400/50 hover:bg-rose-500/10 hover:text-rose-500 disabled:opacity-50"
