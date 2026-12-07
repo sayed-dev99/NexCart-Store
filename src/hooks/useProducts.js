@@ -102,7 +102,7 @@ export const useProducts = ({
           sort,
         };
 
-        const response = hasActiveFilters(params)
+        const response = hasActiveFilters(params) || sort === "popular"
           ? await searchProducts(params)
           : await getProducts({ page, limit, sort });
 

@@ -35,6 +35,7 @@ const getCategoryDetails = (category) => {
 const ShopPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedCategory = searchParams.get("category")?.trim() || "";
+  const selectedBrand = searchParams.get("brand")?.trim() || "";
   const urlSearch = searchParams.get("search")?.trim() || "";
 
   // Initialize from the URL so searches submitted from the navbar
@@ -69,7 +70,7 @@ const ShopPage = () => {
     return () => window.clearTimeout(timeoutId);
   }, [searchInput]);
 
-  const filterKey = JSON.stringify([selectedCategory, minPrice, maxPrice, sort]);
+  const filterKey = JSON.stringify([selectedCategory, selectedBrand, minPrice, maxPrice, sort]);
   const [previousFilterKey, setPreviousFilterKey] = useState(filterKey);
   if (filterKey !== previousFilterKey) {
     setPreviousFilterKey(filterKey);
@@ -79,6 +80,7 @@ const ShopPage = () => {
   const { products, pagination, isLoading, error, refetch } = useProducts({
     search: debouncedSearch,
     category: selectedCategory,
+    brand: selectedBrand,
     minPrice,
     maxPrice,
     sort,
@@ -118,8 +120,17 @@ const ShopPage = () => {
   const categories = availableCategories;
 
   const hasActiveFilters = Boolean(
-    selectedCategory || debouncedSearch || minPrice || maxPrice || sort,
+    selectedCategory || selectedBrand || debouncedSearch || minPrice || maxPrice || sort,
   );
+
+  const updateBrand = (brand) => {
+    const nextParams = new URLSearchParams(searchParams);
+    const value = brand.trim();
+    if (value) nextParams.set("brand", value);
+    else nextParams.delete("brand");
+    setSearchParams(nextParams);
+    setPage(1);
+  };
 
   const updateCategory = (category) => {
     const nextParams = new URLSearchParams(searchParams);
@@ -172,6 +183,7 @@ const ShopPage = () => {
 
     const nextParams = new URLSearchParams(searchParams);
     nextParams.delete("category");
+    nextParams.delete("brand");
     nextParams.delete("search");
     setSearchParams(nextParams);
   };
@@ -256,7 +268,7 @@ const ShopPage = () => {
               aria-label="Sort products"
               className="min-h-11 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-primary)] px-3 text-sm font-semibold text-[var(--nc-text-primary)] outline-none transition focus:border-[var(--nc-primary)]"
             >
-              <option value="">Default sorting</option>
+              <option value="">Newest first</option>
               <option value="popular">Most popular</option>
               <option value="price_asc">Price: Low to High</option>
               <option value="price_desc">Price: High to Low</option>
@@ -269,6 +281,8 @@ const ShopPage = () => {
           <ShopFilters
             categories={categories}
             selectedCategory={selectedCategory}
+            selectedBrand={selectedBrand}
+            onBrandChange={updateBrand}
             minPrice={minPriceInput}
             maxPrice={maxPriceInput}
             onCategoryChange={updateCategory}

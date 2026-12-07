@@ -13,9 +13,38 @@ import {
 const inputClass =
   "h-11 w-full min-w-0 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-primary)] px-3 text-sm font-medium text-[var(--nc-text-primary)] outline-none transition placeholder:text-[var(--nc-text-muted)] focus:border-[var(--nc-primary)] focus:ring-4 focus:ring-[var(--nc-primary)]/10";
 
+const BrandFilter = ({ selectedBrand, onBrandChange }) => {
+  const [draft, setDraft] = useState(selectedBrand);
+  return (
+    <form onSubmit={(event) => {
+      event.preventDefault();
+      onBrandChange(draft);
+    }} className="space-y-3">
+      <label className="block text-sm font-extrabold text-[var(--nc-text-primary)]">
+        Brand
+        <input type="text" value={draft}
+          onChange={(event) => setDraft(event.target.value)}
+          placeholder="e.g. Samsung" maxLength={100}
+          className={`${inputClass} mt-3`} />
+      </label>
+      <button type="submit" className="h-11 w-full rounded-xl bg-[var(--nc-primary)] px-4 text-sm font-bold text-white">
+        Apply brand
+      </button>
+      {selectedBrand && (
+        <button type="button" onClick={() => onBrandChange("")}
+          className="text-sm font-semibold text-[var(--nc-primary)]">
+          Clear brand: {selectedBrand}
+        </button>
+      )}
+    </form>
+  );
+};
+
 const ShopFilters = ({
   categories = [],
   selectedCategory = "",
+  selectedBrand = "",
+  onBrandChange,
   minPrice = "",
   maxPrice = "",
   onCategoryChange,
@@ -133,6 +162,8 @@ const ShopFilters = ({
       </section>
 
       <div className="h-px bg-gradient-to-r from-transparent via-[var(--nc-border)] to-transparent" />
+
+      <BrandFilter key={selectedBrand} selectedBrand={selectedBrand} onBrandChange={onBrandChange} />
 
       {/* Price range */}
       <section>
