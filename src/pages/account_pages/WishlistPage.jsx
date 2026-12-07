@@ -1,3 +1,8 @@
+import { useRef, useState } from "react";
+import { toast } from "react-toastify";
+import { useCart } from "../../context/CartContext";
+import ConfirmWishlistAction from "../../components/wishlist/ConfirmWishlistAction";
+import { moveWishlistProduct } from "../../utils/moveWishlistProduct";
 import { Heart, RefreshCw, ShoppingBag } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -24,8 +29,40 @@ const WishlistSkeleton = () => (
 );
 
 const WishlistPage = () => {
-  const { products, wishlistCount, isLoading, error, refreshWishlist } =
+  const { products, wishlistCount, isLoading, error, refreshWishlist, clearWishlist, removeFromWishlist, pendingIds } =
     useWishlist();
+  const { addToCart } = useCart();
+  const [confirmation, setConfirmation] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const lock = useRef(false);
+  const addedToCart = useRef(new Set());
+
+  const confirmAction = async () => {
+    if (lock.current || pendingIds.length || !confirmation) return;
+    lock.current = true;
+    setBusy(true);
+    try {
+      if (confirmation.type === "clear") {
+        await clearWishlist();
+      } else if (confirmation.type === "remove") {
+        await removeFromWishlist(confirmation.product._id || confirmation.product.id);
+      } else {
+        const result = await moveWishlistProduct({
+          product: confirmation.product, addToCart, removeFromWishlist,
+          addedIds: addedToCart.current,
+        });
+        if (result === "remove-failed") {
+          toast.info("Added to cart, but could not remove from wishlist. Retry Move to cart to finish without adding again.");
+        }
+      }
+    } catch {
+      toast.error("Could not complete the action. Please try again.");
+    } finally {
+      lock.current = false;
+      setBusy(false);
+      setConfirmation(null);
+    }
+  };
 
   return (
     <main className="min-h-screen bg-[var(--nc-bg-primary)] px-4 py-8 sm:px-6 lg:px-8">
@@ -57,6 +94,20 @@ const WishlistPage = () => {
           </Link>
         </header>
 
+        {wishlistCount > 0 && (
+          <button type="button" disabled={busy || isLoading || pendingIds.length > 0}
+            onClick={() => setConfirmation({ type: "clear" })}
+            className="mb-5 rounded-xl border border-rose-400 px-4 py-3 font-bold text-rose-500 disabled:opacity-50">
+            Clear wishlist
+          </button>
+        )}
+        {confirmation && <ConfirmWishlistAction
+          busy={busy}
+          title={confirmation.type === "clear" ? "Clear wishlist?" : confirmation.type === "move" ? "Move to cart?" : "Remove product?"}
+          message={confirmation.type === "clear" ? "All saved products will be removed from your wishlist." : confirmation.type === "move" ? "Add one to your cart, then remove it from your wishlist." : "This product will be removed from your wishlist."}
+          onCancel={() => { if (!lock.current) setConfirmation(null); }}
+          onConfirm={confirmAction}
+        />}
         {isLoading ? (
           <WishlistSkeleton />
         ) : error ? (
@@ -68,7 +119,7 @@ const WishlistPage = () => {
             <p className="mt-2 text-sm text-[var(--nc-text-secondary)]">{error}</p>
             <button
               type="button"
-              onClick={() => refreshWishlist()}
+              onClick={() => refreshWishlist().catch(() => {})}
               className="mt-5 inline-flex items-center gap-2 rounded-xl border border-[var(--nc-border)] px-4 py-3 text-sm font-bold text-[var(--nc-text-primary)] transition hover:border-[var(--nc-primary)] hover:text-[var(--nc-primary)]"
             >
               <RefreshCw size={16} /> Try again
@@ -98,6 +149,9 @@ const WishlistPage = () => {
               <WishlistCard
                 key={product._id || product.id}
                 product={product}
+                disabled={busy || pendingIds.length > 0}
+                onRemove={() => setConfirmation({ type: "remove", product })}
+                onMove={() => setConfirmation({ type: "move", product })}
               />
             ))}
           </div>
