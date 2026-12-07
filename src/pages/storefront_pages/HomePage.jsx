@@ -25,6 +25,7 @@ const extractProducts = (response) => {
 const HomePage = () => {
   const [featuredProducts, setFeaturedProducts] = useState([]);
   const [categories, setCategories] = useState([]);
+  const [loadError, setLoadError] = useState("");
 
   const [isFeaturedLoading, setIsFeaturedLoading] = useState(true);
   const [isCategoriesLoading, setIsCategoriesLoading] = useState(true);
@@ -43,9 +44,8 @@ const HomePage = () => {
       if (featuredResult.status === "fulfilled") {
         setFeaturedProducts(extractProducts(featuredResult.value));
       } else {
-        console.error(
-          "Unable to load featured products:",
-          featuredResult.reason,
+        setLoadError((current) =>
+          [current, "Unable to load featured products."].filter(Boolean).join(" "),
         );
       }
 
@@ -72,9 +72,8 @@ const HomePage = () => {
           })),
         );
       } else {
-        console.error(
-          "Unable to load homepage categories:",
-          catalogueResult.reason,
+        setLoadError((current) =>
+          [current, "Unable to load product categories."].filter(Boolean).join(" "),
         );
       }
 
@@ -92,6 +91,16 @@ const HomePage = () => {
   return (
     <div className="nc-homepage overflow-hidden">
       <HomeHero />
+
+      {loadError && (
+        <div role="alert" className="mx-auto my-6 max-w-7xl rounded-xl border border-rose-500/30 bg-rose-500/10 p-5 text-[var(--nc-text-primary)]">
+          <p>{loadError} Please check your connection and try again.</p>
+          <button type="button" onClick={() => window.location.reload()}
+            className="mt-3 rounded-lg bg-[var(--nc-primary)] px-4 py-2 font-bold text-white">
+            Try again
+          </button>
+        </div>
+      )}
 
       <CategorySection
         categories={categories}
