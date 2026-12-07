@@ -1,54 +1,59 @@
 import { Link } from "react-router-dom";
-import { ShoppingBag } from "lucide-react";
 
-const Logo = ({ showTagline = false, iconSize = 24, className = "" }) => {
+const Logo = ({ showTagline = false, iconSize = 44, className = "" }) => {
+  const logoPath = `${import.meta.env.BASE_URL}logo/NexCart-logo.png`;
+
   return (
     <Link
       to="/"
       aria-label="NexCart - Go to homepage"
       className={`
-        group inline-flex items-center gap-2
-        w-fit shrink-0
+        group inline-flex w-fit shrink-0 items-center gap-2
         ${className}
       `}
     >
-      {/* Brand icon */}
+      {/* Brand Logo */}
       <span
         className="
-          flex items-center justify-center
-          rounded-xl
-          bg-(--nc-primary)
-          text-[#071521]
-          transition-transform duration-200
+          flex shrink-0 items-center justify-center
+          overflow-hidden
+          transition-transform duration-300
           group-hover:scale-105
         "
         style={{
-          width: 44,
-          height: 44,
+          width: iconSize,
+          height: iconSize,
         }}
       >
-        <ShoppingBag size={iconSize} strokeWidth={2.2} />
+        <img
+          src={logoPath}
+          alt="NexCart"
+          className="h-full w-full object-contain"
+          onError={(event) => {
+            console.error("NexCart logo could not be loaded:", logoPath);
+            event.currentTarget.style.display = "none";
+          }}
+        />
       </span>
 
-      {/* Brand name and tagline */}
+      {/* Brand Name and Tagline */}
       <span className="flex flex-col">
         <span
           className="
             text-2xl font-extrabold
             tracking-tight leading-none
-            text-(--nc-text-primary)
+            text-[var(--nc-text-primary)]
           "
         >
-          Nex<span className="text-(--nc-primary)">Cart</span>
+          Nex<span className="text-[var(--nc-primary)]">Cart</span>
         </span>
 
         {showTagline && (
           <span
             className="
-              mt-1 text-[9px]
-              font-semibold uppercase
+              mt-1 text-[9px] font-semibold uppercase
               tracking-[0.16em]
-              text-(--nc-text-muted)
+              text-[var(--nc-text-muted)]
             "
           >
             Your world. One cart.
