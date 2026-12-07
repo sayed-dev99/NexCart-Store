@@ -1,0 +1,337 @@
+/* =========================================
+   NEXCART HOMEPAGE
+========================================= */
+
+.nc-homepage {
+  background: var(--nc-bg-primary);
+}
+
+.nc-gradient-text {
+  background: linear-gradient(
+    110deg,
+    var(--nc-primary),
+    var(--nc-primary-hover, var(--nc-primary))
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nc-section {
+  position: relative;
+}
+
+.nc-section-line {
+  width: 64px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--nc-primary);
+}
+
+/* =========================================
+   SCROLL REVEAL
+========================================= */
+
+.nc-reveal {
+  opacity: 0;
+  filter: blur(5px);
+  transition:
+    opacity 750ms ease,
+    transform 750ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 750ms ease;
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+
+.nc-reveal-up {
+  transform: translate3d(0, 42px, 0);
+}
+
+.nc-reveal-down {
+  transform: translate3d(0, -42px, 0);
+}
+
+.nc-reveal-left {
+  transform: translate3d(-42px, 0, 0);
+}
+
+.nc-reveal-right {
+  transform: translate3d(42px, 0, 0);
+}
+
+.nc-reveal-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, 0, 0);
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.nc-hero {
+  isolation: isolate;
+  background:
+    radial-gradient(
+      ellipse at 85% 40%,
+      color-mix(in srgb, var(--nc-primary) 13%, transparent),
+      transparent 42%
+    ),
+    var(--nc-bg-primary);
+}
+
+.nc-hero-glow {
+  position: absolute;
+  z-index: -1;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  filter: blur(110px);
+  pointer-events: none;
+  opacity: 0.18;
+}
+
+.nc-hero-glow-one {
+  top: 5%;
+  right: 10%;
+  background: var(--nc-primary);
+}
+
+.nc-hero-glow-two {
+  bottom: -20%;
+  left: 10%;
+  background: var(--nc-primary);
+  opacity: 0.08;
+}
+
+.nc-primary-button {
+  background: var(--nc-primary);
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--nc-primary) 25%, transparent);
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease,
+    filter 250ms ease;
+}
+
+.nc-primary-button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.1);
+  box-shadow: 0 12px 35px color-mix(in srgb, var(--nc-primary) 35%, transparent);
+}
+
+.nc-hero-visual {
+  isolation: isolate;
+}
+
+.nc-hero-center {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--nc-primary) 16%, var(--nc-bg-card)),
+    var(--nc-bg-card) 72%
+  );
+  box-shadow: 0 0 90px color-mix(in srgb, var(--nc-primary) 15%, transparent);
+}
+
+.nc-hero-orbit {
+  position: absolute;
+  border: 1px solid color-mix(in srgb, var(--nc-primary) 30%, transparent);
+  border-radius: 50%;
+  animation: nc-orbit 24s linear infinite;
+}
+
+.nc-hero-orbit-one {
+  width: 82%;
+  height: 82%;
+}
+
+.nc-hero-orbit-two {
+  width: 110%;
+  height: 110%;
+  border-style: dashed;
+  opacity: 0.5;
+  animation-direction: reverse;
+}
+
+.nc-hero-floating {
+  position: absolute;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--nc-border);
+  border-radius: 14px;
+  background: var(--nc-bg-card);
+  padding: 13px 16px;
+  color: var(--nc-primary);
+  box-shadow: 0 15px 45px rgb(0 0 0 / 12%);
+  font-size: 12px;
+  font-weight: 700;
+  animation: nc-float 5s ease-in-out infinite;
+}
+
+.nc-hero-floating-one {
+  top: 16%;
+  right: 0;
+}
+
+.nc-hero-floating-two {
+  bottom: 16%;
+  left: 0;
+  animation-delay: -2s;
+}
+
+@keyframes nc-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes nc-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-13px);
+  }
+}
+
+/* =========================================
+   CATEGORY CARDS
+========================================= */
+
+.nc-category-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 350ms ease,
+    border-color 350ms ease,
+    box-shadow 350ms ease;
+}
+
+.nc-category-card::before {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 20% 20%,
+    color-mix(in srgb, var(--nc-primary) 12%, transparent),
+    transparent 65%
+  );
+  content: "";
+  opacity: 0;
+  transition: opacity 350ms ease;
+  pointer-events: none;
+}
+
+.nc-category-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--nc-primary);
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--nc-primary) 9%, transparent);
+}
+
+.nc-category-card:hover::before {
+  opacity: 1;
+}
+
+.nc-category-icon {
+  color: var(--nc-primary);
+  background: color-mix(in srgb, var(--nc-primary) 12%, var(--nc-bg-secondary));
+  transition:
+    transform 350ms ease,
+    background 350ms ease;
+}
+
+.nc-category-card:hover .nc-category-icon,
+.nc-benefit-card:hover .nc-category-icon {
+  transform: scale(1.08) rotate(-5deg);
+  background: color-mix(in srgb, var(--nc-primary) 20%, var(--nc-bg-secondary));
+}
+
+/* =========================================
+   BENEFITS
+========================================= */
+
+.nc-benefit-card {
+  transition:
+    transform 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.nc-benefit-card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--nc-primary) 60%, var(--nc-border));
+  box-shadow: 0 15px 35px color-mix(in srgb, var(--nc-primary) 7%, transparent);
+}
+
+/* =========================================
+   PROCESS
+========================================= */
+
+.nc-process-section {
+  background: var(--nc-bg-secondary);
+}
+
+/* =========================================
+   NEWSLETTER
+========================================= */
+
+.nc-newsletter {
+  isolation: isolate;
+  background:
+    radial-gradient(
+      circle at 85% 15%,
+      color-mix(in srgb, white 15%, transparent),
+      transparent 30%
+    ),
+    linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--nc-primary) 85%, #10243a),
+      color-mix(in srgb, var(--nc-primary) 65%, #101827)
+    );
+}
+
+.nc-newsletter-orbit {
+  position: absolute;
+  top: -150px;
+  right: -100px;
+  z-index: -1;
+  width: 400px;
+  height: 400px;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px rgb(255 255 255 / 4%),
+    0 0 0 70px rgb(255 255 255 / 3%);
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .nc-reveal {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+
+  .nc-hero-orbit,
+  .nc-hero-floating {
+    animation: none;
+  }
+
+  .nc-category-card,
+  .nc-benefit-card,
+  .nc-primary-button {
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .nc-hero-floating {
+    padding: 10px 12px;
+    font-size: 10px;
+  }
+}

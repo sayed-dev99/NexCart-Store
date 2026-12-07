@@ -4,6 +4,7 @@ import { Menu, X, ChevronRight } from "lucide-react";
 
 import DarkMode from "../DarkMode/DarkMode";
 import SearchBar from "./SearchBar";
+import ProfileMenu from "./navbar/ProfileMenu";
 import navigationLinks from "../../data/navigationLinks";
 
 const MobileMenu = ({
@@ -18,7 +19,8 @@ const MobileMenu = ({
 
   // Close menu whenever the route or search query changes.
   useEffect(() => {
-    setIsOpen(false);
+    const closeTimer = window.setTimeout(() => setIsOpen(false), 0);
+    return () => window.clearTimeout(closeTimer);
   }, [location.pathname, location.search]);
 
   // Close menu when Escape is pressed.
@@ -219,6 +221,13 @@ const MobileMenu = ({
 
             {/* Divider */}
             <div className="my-4 border-t border-(--nc-border)" />
+
+            <div className="mb-4 flex items-center justify-between rounded-xl bg-(--nc-bg-card) px-3 py-2">
+              <span className="text-sm font-semibold text-(--nc-text-primary)">
+                Account
+              </span>
+              <ProfileMenu />
+            </div>
 
             {/* Theme Controls */}
             <div className="flex items-center justify-between gap-3 px-2">
