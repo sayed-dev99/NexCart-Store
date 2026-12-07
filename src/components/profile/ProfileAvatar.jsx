@@ -1,5 +1,5 @@
 import { Camera } from "lucide-react";
-import { getUserInitials } from "../../data/profile";
+import UserAvatar from "../common/UserAvatar";
 
 const ProfileAvatar = ({
   username,
@@ -28,17 +28,12 @@ const ProfileAvatar = ({
 
   return (
     <div className="relative h-24 w-24 shrink-0">
-      <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-full border-4 border-(--nc-bg-card) bg-(--nc-primary-soft) text-2xl font-black text-(--nc-primary) shadow-lg ring-1 ring-(--nc-border)">
-        {avatar ? (
-          <img
-            src={avatar}
-            alt={`${username || "User"} avatar`}
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          getUserInitials(username)
-        )}
-      </div>
+      <UserAvatar
+        username={username}
+        avatar={avatar}
+        size="lg"
+        className="h-full w-full rounded-full border-4 border-(--nc-bg-card) shadow-lg ring-1 ring-(--nc-border)"
+      />
       {editable && (
         <label
           title="Change profile picture"
