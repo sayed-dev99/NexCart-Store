@@ -1,0 +1,40 @@
+/* =========================================
+   NexCart - Shared Product View Transitions
+========================================= */
+
+::view-transition-group(*) {
+  animation-duration: 700ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Product card expanding into the details page */
+::view-transition-group(root) {
+  animation-duration: 700ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Keep the product image transition smooth */
+::view-transition-group(product-image-*) {
+  animation-duration: 750ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Avoid unwanted cross-fading of the shared elements */
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Keep shared elements above surrounding content */
+::view-transition-image-pair(*) {
+  isolation: auto;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 1ms !important;
+  }
+}
