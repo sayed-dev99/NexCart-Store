@@ -23,6 +23,7 @@ import PaymentMethodSelector from "../../components/checkout/PaymentMethodSelect
 import DemoCardPaymentForm from "../../components/checkout/DemoCardPaymentForm";
 import DemoPaymentMethodPanel from "../../components/checkout/DemoPaymentMethodPanel";
 import SavedCardsList from "../../components/checkout/SavedCardsList";
+import ConfirmWishlistAction from "../../components/wishlist/ConfirmWishlistAction";
 import {
   deleteSavedCard,
   getDefaultSavedCard,
@@ -50,6 +51,7 @@ const CheckOutPage = () => {
   const [paymentMethod, setPaymentMethod] = useState("cash");
   const [isPaymentReady, setIsPaymentReady] = useState(false);
   const [savedCards, setSavedCards] = useState([]);
+  const [pendingCardDelete, setPendingCardDelete] = useState(null);
   const [selectedSavedCardId, setSelectedSavedCardId] = useState("");
   const [newCardMetadata, setNewCardMetadata] = useState(null);
   const [customerNote, setCustomerNote] = useState("");
@@ -113,8 +115,7 @@ const CheckOutPage = () => {
   };
 
   const handleDeleteSavedCard = (card) => {
-    if (!window.confirm(`Delete the demo card ending in ${card.last4}?`))
-      return;
+
     const nextCards = deleteSavedCard(card.id);
     setSavedCards(nextCards);
     if (selectedSavedCardId === card.id) {
@@ -459,12 +460,25 @@ const CheckOutPage = () => {
 
             {paymentMethod === "stripe" && (
               <div className="mt-8" data-testid="demo-card-payment-form">
+                {pendingCardDelete && (
+                  <ConfirmWishlistAction
+                    title="Remove demo card?"
+                    message={`Are you sure you want to remove the demo card ending in ${pendingCardDelete.last4}?`}
+                    busy={false}
+                    onCancel={() => setPendingCardDelete(null)}
+                    onConfirm={() => {
+                      handleDeleteSavedCard(pendingCardDelete);
+                      setPendingCardDelete(null);
+                    }}
+                  />
+                )}
+
                 <SavedCardsList
                   cards={savedCards}
                   selectedCardId={selectedSavedCardId}
                   onSelect={handleSelectSavedCard}
                   onAddNew={handleAddNewCard}
-                  onDelete={handleDeleteSavedCard}
+                  onDelete={setPendingCardDelete}
                   onSetDefault={handleSetDefaultCard}
                 />
                 <div className="mt-5">
