@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { Heart, LoaderCircle } from "lucide-react";
+import ConfirmWishlistAction from "../wishlist/ConfirmWishlistAction";
 
 import { useWishlist } from "../../context/WishlistContext";
 import { useFlyingProduct } from "../../hooks/useFlyingProduct";
@@ -26,7 +28,15 @@ const WishlistButton = ({
   variant = "surface",
   showTooltip = true,
 }) => {
-  const { isWishlisted, toggleWishlist, pendingIds } = useWishlist();
+  const {
+    isWishlisted,
+    toggleWishlist,
+    removeFromWishlist,
+    pendingIds,
+  } = useWishlist();
+
+  const [confirmRemoval, setConfirmRemoval] = useState(false);
+  const [removing, setRemoving] = useState(false);
 
   const { flyProduct } = useFlyingProduct();
 
@@ -39,6 +49,11 @@ const WishlistButton = ({
     event.stopPropagation();
 
     if (!productId || isBusy) return;
+
+    if (wishlisted) {
+      setConfirmRemoval(true);
+      return;
+    }
 
     const source = event.currentTarget;
     const wasWishlisted = wishlisted;
@@ -58,6 +73,22 @@ const WishlistButton = ({
     }
   };
 
+  const handleConfirmRemoval = async () => {
+    if (isBusy || removing) return;
+
+    setRemoving(true);
+
+    try {
+      const succeeded = await removeFromWishlist(productId);
+
+      if (succeeded) {
+        setConfirmRemoval(false);
+      }
+    } finally {
+      setRemoving(false);
+    }
+  };
+
   const variantClass =
     variant === "plain"
       ? "text-[var(--nc-text-secondary)] hover:bg-rose-500/10"
@@ -66,6 +97,7 @@ const WishlistButton = ({
   const label = wishlisted ? "Remove from wishlist" : "Add to wishlist";
 
   return (
+    <>
     <button
       type="button"
       onClick={handleClick}
@@ -105,6 +137,17 @@ const WishlistButton = ({
 
       <span className="sr-only">{label}</span>
     </button>
+
+    {confirmRemoval && (
+      <ConfirmWishlistAction
+        title="Remove from wishlist?"
+        message="Are you sure you want to remove this product from your wishlist?"
+        busy={isBusy || removing}
+        onCancel={() => setConfirmRemoval(false)}
+        onConfirm={handleConfirmRemoval}
+      />
+    )}
+    </>
   );
 };
 
