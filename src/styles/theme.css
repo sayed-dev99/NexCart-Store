@@ -364,7 +364,9 @@ a[class~="bg-[var(--nc-primary)]"]:active {
 
 .nc-dashboard-product-card:hover {
   border-color: var(--nc-primary);
-  box-shadow: var(--nc-shadow-card-hover);
+  box-shadow:
+    0 0 0 2px var(--nc-primary),
+    var(--nc-shadow-card-hover);
 }
 
 /* Keep product cards stationary */
