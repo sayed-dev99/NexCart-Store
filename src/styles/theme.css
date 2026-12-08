@@ -202,3 +202,104 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* DASHBOARD PRIMARY BUTTON SYSTEM */
+
+:root {
+  --nc-button-text: #0F172B;
+  --nc-button-radius: 10px;
+
+  --nc-button-gradient:
+    linear-gradient(
+      135deg,
+      #00B8DB 0%,
+      #0092B8 100%
+    );
+
+  --nc-button-hover-gradient:
+    linear-gradient(
+      135deg,
+      #55D5EB,
+      #00B8DB,
+      #0092B8
+    );
+
+  --nc-button-shadow:
+    0 4px 14px rgb(0 184 219 / 18%);
+
+  --nc-button-hover-shadow:
+    0 7px 20px rgb(0 184 219 / 25%);
+}
+
+/* Primary actions */
+
+:is(button, a)[class~="bg-[var(--nc-primary)]"],
+.nc-primary-button,
+.nc-login-button,
+.nc-newsletter-form button {
+  background: var(--nc-button-gradient);
+  color: var(--nc-button-text);
+  border-radius: var(--nc-button-radius);
+  box-shadow: var(--nc-button-shadow);
+
+  transition:
+    background 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    opacity 200ms ease;
+}
+
+/* Hover */
+
+:is(button, a)[class~="bg-[var(--nc-primary)]"]:hover:not(:disabled):not([aria-disabled="true"]),
+.nc-primary-button:hover:not(:disabled),
+.nc-login-button:hover:not(:disabled),
+.nc-newsletter-form button:hover:not(:disabled) {
+  background: var(--nc-button-hover-gradient);
+  color: var(--nc-button-text);
+  transform: translateY(-2px);
+  box-shadow: var(--nc-button-hover-shadow);
+  filter: none;
+}
+
+/* Pressed state */
+
+:is(button, a)[class~="bg-[var(--nc-primary)]"]:active,
+.nc-primary-button:active,
+.nc-login-button:active {
+  transform: translateY(0);
+}
+
+/* Disabled state */
+
+:is(button, a)[class~="bg-[var(--nc-primary)]"]:is(:disabled, [aria-disabled="true"]),
+.nc-primary-button:disabled,
+.nc-login-button:disabled,
+.nc-newsletter-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Keyboard accessibility */
+
+:is(button, a)[class~="bg-[var(--nc-primary)]"]:focus-visible,
+.nc-primary-button:focus-visible,
+.nc-login-button:focus-visible,
+.nc-newsletter-form button:focus-visible {
+  outline: 2px solid var(--nc-primary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(button, a)[class~="bg-[var(--nc-primary)]"],
+  .nc-primary-button,
+  .nc-login-button,
+  .nc-newsletter-form button {
+    transition: none;
+    transform: none;
+  }
+}
+
