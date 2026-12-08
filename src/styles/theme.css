@@ -292,3 +292,28 @@ body {
   }
 }
 
+
+
+/* GLOBAL BUTTON MOVEMENT RESET */
+
+button,
+button:hover,
+button:active,
+[role="button"],
+[role="button"]:hover,
+[role="button"]:active,
+a[class~="bg-[var(--nc-primary)]"],
+a[class~="bg-[var(--nc-primary)]"]:hover,
+a[class~="bg-[var(--nc-primary)]"]:active {
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  rotate: none !important;
+  transition-property:
+    background-color,
+    color,
+    border-color,
+    box-shadow,
+    opacity !important;
+}
+
