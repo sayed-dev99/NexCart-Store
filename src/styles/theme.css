@@ -362,19 +362,52 @@ a[class~="bg-[var(--nc-primary)]"]:active {
 
 /* Product cards */
 
-.nc-dashboard-product-card:hover {
-  border-color: var(--nc-primary);
-  box-shadow:
-    0 0 0 2px var(--nc-primary),
-    var(--nc-shadow-card-hover);
-}
+
 
 /* Keep product cards stationary */
 
-.nc-dashboard-product-card,
-.nc-dashboard-product-card:hover {
-  transform: none;
+
+
+
+
+/* UNIFIED PRODUCT CARD HOVER */
+
+.nc-dashboard-product-card {
+  transform: translateY(0);
   translate: none;
   scale: none;
+
+  transition:
+    transform 300ms ease,
+    background-color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  .nc-dashboard-product-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--nc-primary);
+
+    box-shadow:
+      0 0 0 2px var(--nc-primary),
+      var(--nc-shadow-card-hover);
+  }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .nc-dashboard-product-card {
+    transition: none;
+  }
+
+  .nc-dashboard-product-card:hover {
+    transform: none;
+  }
+
 }
 
