@@ -18,8 +18,8 @@ NexCart Store provides a complete customer shopping experience with REST API int
 
 - User login and logout
 - JWT authentication
-- User registration with OTP verification
-- Password reset through email verification
+- Registration and OTP interface (outside the required submission scope)
+- Password reset interface (outside the required submission scope)
 - Protected routes
 - Automatic session expiration handling
 
@@ -78,7 +78,7 @@ They do not process real financial transactions.
 - View recent orders
 - Manage delivery addresses
 - Set a default delivery address
-- Password reset through OTP
+- Optional password reset interface
 
 ### Order Management
 
@@ -275,24 +275,32 @@ server-side access control.
 
 ## Known Limitations
 
-### Email Verification
+### Registration, OTP, and Password Reset
 
-Registration and password reset are integrated with the
-documented OTP endpoints.
+Registration, OTP verification, and password reset are outside
+the required submission scope, according to the updated
+training requirements.
 
-End-to-end verification is currently blocked by an SMTP
-authentication error in the provided backend email service.
+Their frontend implementations remain available.
+
+End-to-end email verification depends on the provided
+backend SMTP service.
+
 
 ### Online Payments
 
-Stripe, PayPal, and Paymob are frontend demonstrations.
+Cash on Delivery is the required payment method for this
+training project and is integrated with the order creation API.
 
-Actual online payment processing requires the corresponding
-backend payment integration.
+Real Stripe payment integration is not required, as confirmed
+by the training instructor.
 
-Cash on Delivery is supported through the order creation API.
+Stripe, PayPal, and Paymob interfaces are retained as additional
+frontend demonstrations.
 
+These demonstrations do not process real financial transactions.
 Only fictional test card details should be used.
+
 
 ### Delivery Addresses
 
@@ -312,6 +320,75 @@ Direct image uploads are not included.
 
 The newsletter is a UI-only feature, as specified in the
 training requirements.
+
+## Final Training Requirements
+
+The final submission scope follows the training documentation
+and subsequent instructor clarifications.
+
+| Requirement | Implementation Status |
+| --- | --- |
+| Login and Logout | Implemented and tested |
+| JWT Authentication | Implemented and tested |
+| Protected Routes | Implemented and tested |
+| Product Browsing | Implemented |
+| Product Search and Filters | Implemented |
+| Product Reviews | Implemented |
+| Shopping Cart | Implemented and tested |
+| Coupon Management | Implemented |
+| Wishlist | Implemented and tested |
+| Cash on Delivery | Implemented and tested |
+| Order Creation | Implemented and tested |
+| Order Success | Implemented and tested |
+| Profile Management | Implemented and tested |
+| Avatar Update | Implemented and tested |
+| My Orders | Implemented and tested |
+| Order Cancellation | Implemented and tested |
+| React Hook Form | Integrated with login form |
+| Confirmation Modals | Implemented for key deletion actions |
+| Responsive Design | Implemented and tested |
+| API Error Handling | Implemented |
+| Registration and OTP | Outside required scope |
+| Password Reset | Outside required scope |
+| Real Stripe Payment | Not required |
+| PayPal and Paymob | Optional frontend demonstrations |
+
+## Route Compatibility
+
+The application preserves its original navigation routes while
+also supporting the routes specified in the training documentation.
+
+| Page | Original Route | Compatible Route | Access |
+| --- | --- | --- | --- |
+| Home | / | / | Public |
+| Products | /shop | /products | Public |
+| Product Details | /product/:productId | /products/:productId | Public |
+| Login | /login | /login | Guest |
+| Shopping Cart | /cart | /cart | Authenticated |
+| Wishlist | /wishlist | /wishlist | Authenticated |
+| Checkout | /checkout | /checkout | Authenticated |
+| Order Success | /order-success | /order-success | Authenticated |
+| Profile | /profile | /profile | Authenticated |
+| My Orders | /orders | /profile/orders | Authenticated |
+| Order Details | /order/:orderId | /profile/orders/:orderId | Authenticated |
+
+## Final Improvements
+
+- React Hook Form integration for login validation.
+- Automatic authentication session expiration handling.
+- Centralized API error messages.
+- Wishlist removal confirmation modal.
+- Product review deletion confirmation modal.
+- Shopping cart removal and clear-cart confirmation dialogs.
+- Delivery address deletion confirmation modal.
+- Order cancellation confirmation modal.
+- Simplified order status filters.
+- Real customer order statistics.
+- Profile avatar updates using HTTPS image URLs.
+- Downloadable PDF order receipts.
+- Removal of unused legacy components.
+- Removal of unnecessary development debug logs.
+- Dependency security improvements.
 
 ## Quality Assurance
 
