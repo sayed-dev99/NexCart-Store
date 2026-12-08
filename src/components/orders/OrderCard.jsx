@@ -32,7 +32,7 @@ const OrderCard = ({ order, detailsPath, onCancel, cancelling }) => {
   const shippingAddress = order.shippingAddress || {};
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-[var(--nc-border)] bg-[var(--nc-bg-card)] transition-colors duration-200 hover:border-[var(--nc-border-hover)]">
+    <article className="overflow-hidden rounded-2xl border border-[var(--nc-border)] nc-dashboard-card bg-[var(--nc-bg-card)] transition-colors duration-200 hover:border-[var(--nc-border-hover)]">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--nc-border)] p-4 sm:p-5">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">

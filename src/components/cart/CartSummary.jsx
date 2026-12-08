@@ -81,7 +81,7 @@ const CartSummary = ({
   };
 
   return (
-    <aside className="overflow-hidden rounded-2xl border border-[var(--nc-border)] bg-[var(--nc-bg-card)] shadow-lg shadow-black/5">
+    <aside className="overflow-hidden rounded-2xl border border-[var(--nc-border)] nc-dashboard-card bg-[var(--nc-bg-card)] shadow-lg shadow-black/5">
       <div className="border-b border-[var(--nc-border)] p-5 sm:p-6">
         <div className="flex items-center justify-between gap-3">
           <div>

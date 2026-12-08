@@ -107,17 +107,17 @@ const ProductCard = ({ product }) => {
     <article
       style={transitionStyle}
       className="
-        group relative z-0
+        nc-dashboard-card nc-dashboard-product-card group relative z-0
         flex min-w-0 flex-col
         rounded-2xl
         border border-[var(--nc-border)]
         bg-[var(--nc-bg-card)]
-        shadow-sm
-        transition-all duration-300
+        
+        
         hover:z-30
-        hover:-translate-y-1
-        hover:border-[var(--nc-primary)]/50
-        hover:shadow-xl
+        
+        
+        
       "
     >
       {/* Product Image & Badges */}

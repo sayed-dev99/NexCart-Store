@@ -65,7 +65,7 @@ const CartItem = ({ item, onUpdateQuantity, onRemove, onSaveForLater }) => {
   const isBusy = isUpdating || isRemoving || isSaving;
 
   return (
-    <article className="group flex flex-col gap-4 rounded-2xl border border-[var(--nc-border)] bg-[var(--nc-bg-card)] p-4 transition-all duration-300 hover:border-[var(--nc-border-hover)] sm:flex-row sm:items-center sm:p-5">
+    <article className="group flex flex-col gap-4 rounded-2xl border border-[var(--nc-border)] nc-dashboard-card bg-[var(--nc-bg-card)] p-4 transition-all duration-300 hover:border-[var(--nc-border-hover)] sm:flex-row sm:items-center sm:p-5">
       <Link
         to={productId ? `/product/${productId}` : "/shop"}
         className="flex h-28 w-full shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[var(--nc-bg-secondary)] sm:h-28 sm:w-28"

@@ -4,7 +4,7 @@ import ScrollReveal from "../home/ScrollReveal";
 
 const InfoCard = ({ icon, title, description, children, link, delay = 0 }) => {
   const content = (
-    <div className="h-full rounded-2xl border border-[var(--nc-border)] bg-[var(--nc-bg-card)] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--nc-border-hover)] hover:shadow-[var(--nc-shadow)] sm:p-6">
+    <div className="h-full rounded-2xl border border-[var(--nc-border)] nc-dashboard-card bg-[var(--nc-bg-card)] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--nc-border-hover)] hover:shadow-[var(--nc-shadow)] sm:p-6">
       {icon && (
         <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--nc-primary)]/10 text-[var(--nc-primary)]">
           <i className={`fa-solid ${icon}`} aria-hidden="true" />

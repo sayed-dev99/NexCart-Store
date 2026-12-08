@@ -23,7 +23,7 @@ const WishlistCard = ({ product, disabled, onRemove, onMove }) => {
   const currentPrice = discount ? product.discountPrice : product.price;
 
   return (
-    <article className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[var(--nc-border)] bg-[var(--nc-bg-card)] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[var(--nc-primary)]/50 hover:shadow-[var(--nc-shadow-lg)]">
+    <article className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[var(--nc-border)] nc-dashboard-card bg-[var(--nc-bg-card)] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[var(--nc-primary)]/50 hover:shadow-[var(--nc-shadow-lg)]">
       <div className="relative p-2">
         <ProductImage
           images={product?.images || []}

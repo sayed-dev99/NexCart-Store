@@ -317,3 +317,62 @@ a[class~="bg-[var(--nc-primary)]"]:active {
     opacity !important;
 }
 
+
+
+/* DASHBOARD CARD DESIGN SYSTEM */
+
+:root {
+  --nc-card-radius: 16px;
+  --nc-card-border: #2A3550;
+
+  --nc-shadow-card:
+    0 6px 24px rgb(0 0 0 / 20%),
+    0 1px 3px rgb(0 0 0 / 15%);
+
+  --nc-shadow-card-hover:
+    0 12px 32px rgb(0 0 0 / 30%),
+    0 0 0 1px rgb(0 184 219 / 15%);
+}
+
+[data-theme="light"] {
+  --nc-card-border: #A5B4C3;
+
+  --nc-shadow-card:
+    0 4px 20px rgb(15 23 43 / 4%),
+    0 1px 3px rgb(15 23 43 / 3%);
+
+  --nc-shadow-card-hover:
+    0 12px 30px rgb(15 23 43 / 8%),
+    0 0 0 1px rgb(0 184 219 / 10%);
+}
+
+/* Shared card surfaces */
+
+.nc-dashboard-card {
+  background-color: var(--nc-bg-card);
+  border: 1px solid var(--nc-card-border);
+  border-radius: var(--nc-card-radius);
+  box-shadow: var(--nc-shadow-card);
+
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+/* Product cards */
+
+.nc-dashboard-product-card:hover {
+  border-color: var(--nc-primary);
+  box-shadow: var(--nc-shadow-card-hover);
+}
+
+/* Keep product cards stationary */
+
+.nc-dashboard-product-card,
+.nc-dashboard-product-card:hover {
+  transform: none;
+  translate: none;
+  scale: none;
+}
+
