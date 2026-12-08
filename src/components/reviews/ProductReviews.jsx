@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { MessageSquare, RefreshCw, Star, Trash2, X, Check } from "lucide-react";
+import { MessageSquare, RefreshCw, Star, Trash2 } from "lucide-react";
+import ConfirmWishlistAction from "../wishlist/ConfirmWishlistAction";
 import { toast } from "react-toastify";
 import { useAuth } from "../../hooks/useAuth";
 import { useProductReviews } from "../../hooks/useProductReviews";
@@ -193,35 +194,18 @@ const ProductReviews = ({ productId }) => {
                   <p className="mt-4 whitespace-pre-wrap text-sm leading-7 text-[var(--nc-text-secondary)]">
                     {review.comment}
                   </p>
-                  {isConfirming && (
-                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-500/20 bg-rose-500/5 p-3">
-                      <p className="text-xs font-semibold text-[var(--nc-text-primary)]">
-                        Delete your review? This cannot be undone.
-                      </p>
-                      <div className="flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setConfirmingReviewId(null)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-[var(--nc-border)] px-3 py-2 text-xs font-bold text-[var(--nc-text-secondary)]"
-                        >
-                          <X size={14} />
-                          Keep
-                        </button>
-                        <button
-                          type="button"
-                          disabled={deletingReviewId === review._id}
-                          onClick={() => handleDelete(review._id)}
-                          className="inline-flex items-center gap-1 rounded-lg bg-rose-500 px-3 py-2 text-xs font-bold text-white disabled:opacity-60"
-                        >
-                          {deletingReviewId === review._id ? (
-                            <RefreshCw size={14} className="animate-spin" />
-                          ) : (
-                            <Check size={14} />
-                          )}
-                          Confirm delete
-                        </button>
-                      </div>
-                    </div>
+                  {isOwner && isConfirming && (
+                    <ConfirmWishlistAction
+                      title="Delete your review?"
+                      message="Are you sure you want to delete your review? This action cannot be undone."
+                      busy={deletingReviewId === review._id}
+                      onCancel={() => setConfirmingReviewId(null)}
+                      onConfirm={() => {
+                        if (!deletingReviewId) {
+                          handleDelete(review._id);
+                        }
+                      }}
+                    />
                   )}
                 </article>
               );
