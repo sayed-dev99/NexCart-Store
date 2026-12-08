@@ -30,15 +30,15 @@ const Navbar = () => {
     transition-all duration-200 xl:px-4 xl:text-sm
     ${
       isActive
-        ? "bg-[var(--nc-primary)]/10 text-[var(--nc-primary)]"
-        : "text-[var(--nc-text-secondary)] hover:bg-[var(--nc-bg-card)] hover:text-[var(--nc-text-primary)]"
+        ? "bg-[var(--nc-nav-active-bg)] text-[var(--nc-primary)]"
+        : "text-[var(--nc-text-secondary)] hover:bg-[var(--nc-bg-hover)] hover:text-[var(--nc-text-primary)]"
     }
     focus-visible:outline-none focus-visible:ring-2
     focus-visible:ring-[var(--nc-primary)]/50
   `;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[var(--nc-border)] bg-[var(--nc-navbar-bg)] shadow-[var(--nc-shadow)]">
+    <header className="sticky top-0 z-50 w-full backdrop-blur-xl border-b border-[var(--nc-border)] bg-[var(--nc-navbar-bg)] shadow-[var(--nc-navbar-shadow)]">
       <div className="mx-auto flex min-h-[76px] max-w-7xl items-center gap-4 px-4 py-3 lg:gap-5 lg:px-6">
         {/* Logo */}
         <div className="shrink-0">

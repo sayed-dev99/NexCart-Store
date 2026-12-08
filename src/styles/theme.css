@@ -78,6 +78,9 @@
       transparent 32%
     ),
     #141F30;
+  --nc-footer-bg: #0C1525;
+  --nc-navbar-shadow: 0 4px 20px rgb(0 0 0 / 25%);
+  --nc-nav-active-bg: rgb(0 184 219 / 13%);
 }
 
 /* =========================================
@@ -136,6 +139,9 @@
       transparent 32%
     ),
     #DCEAF7;
+  --nc-footer-bg: #F7FCFF;
+  --nc-navbar-shadow: 0 2px 16px rgb(15 23 43 / 4%);
+  --nc-nav-active-bg: #E9F3FD;
 }
 
 /* =========================================
