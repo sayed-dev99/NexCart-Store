@@ -58,7 +58,6 @@ const CheckOutPage = () => {
 
   useEffect(() => {
     if (import.meta.env.DEV) {
-      console.debug("[Checkout] Selected payment method:", paymentMethod);
     }
   }, [paymentMethod]);
 
@@ -258,7 +257,6 @@ const CheckOutPage = () => {
     }
 
     if (import.meta.env.DEV) {
-      console.debug("[Checkout] Before order submission:", paymentMethod);
     }
 
     setIsSubmitting(true);
@@ -282,10 +280,6 @@ const CheckOutPage = () => {
       };
 
       if (import.meta.env.DEV) {
-        console.debug(
-          "[Checkout] Submitting payment method:",
-          orderData.paymentMethod,
-        );
       }
 
       const response = await placeOrder(orderData);
@@ -293,10 +287,6 @@ const CheckOutPage = () => {
       const order = response?.order;
 
       if (import.meta.env.DEV) {
-        console.debug("[Checkout] Payment method request/response:", {
-          requested: orderData.paymentMethod,
-          returned: order?.paymentMethod,
-        });
         if (
           order?.paymentMethod &&
           order.paymentMethod !== orderData.paymentMethod
@@ -462,10 +452,6 @@ const CheckOutPage = () => {
               value={paymentMethod}
               onChange={(method) => {
                 if (import.meta.env.DEV) {
-                  console.debug(
-                    "[PaymentSelector] Clicked payment method:",
-                    method,
-                  );
                 }
                 setPaymentMethod(method);
                 setIsPaymentReady(false);

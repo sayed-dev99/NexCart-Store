@@ -39,7 +39,6 @@ export const placeOrder = async (orderData) => {
   }
 
   if (import.meta.env.DEV) {
-    console.debug("[Orders API] Forwarding payment method:", orderData.paymentMethod);
   }
 
   const response = await api.post("/orders", {
