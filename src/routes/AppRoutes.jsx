@@ -48,7 +48,15 @@ const AppRoutes = () => {
         {/* Public Pages */}
         <Route path={ROUTES.HOME} element={<HomePage />} />
         <Route path={ROUTES.SHOP} element={<ShopPage />} />
+        <Route
+          path={ROUTES.COMPATIBILITY.PRODUCTS}
+          element={<ShopPage />}
+        />
         <Route path={ROUTES.PRODUCT_DETAILS} element={<ProductDetailsPage />} />
+        <Route
+          path={ROUTES.COMPATIBILITY.PRODUCT_DETAILS}
+          element={<ProductDetailsPage />}
+        />
 
         {/* Information Pages */}
         <Route path={ROUTES.INFO.CONTACT} element={<ContactPage />} />
@@ -60,7 +68,15 @@ const AppRoutes = () => {
         <Route element={<ProtectedRoute />}>
           <Route path={ROUTES.ACCOUNT.WISHLIST} element={<WishlistPage />} />
           <Route path={ROUTES.ACCOUNT.ORDERS} element={<OrdersPage />} />
+          <Route
+            path={ROUTES.COMPATIBILITY.ORDERS}
+            element={<OrdersPage />}
+          />
           <Route path={ROUTES.ORDER_DETAILS} element={<OrderDetailsPage />} />
+          <Route
+            path={ROUTES.COMPATIBILITY.ORDER_DETAILS}
+            element={<OrderDetailsPage />}
+          />
           <Route path={ROUTES.ACCOUNT.PROFILE} element={<ProfilePage />} />
 
           {/* Shared purchase journey: progress UI is rendered once by the layout. */}

@@ -21,6 +21,14 @@ export const ROUTES = Object.freeze({
   },
 
   SHOP: "/shop",
+
+  // Compatibility with the training documentation.
+  COMPATIBILITY: {
+    PRODUCTS: "/products",
+    PRODUCT_DETAILS: "/products/:productId",
+    ORDERS: "/profile/orders",
+    ORDER_DETAILS: "/profile/orders/:orderId",
+  },
   PRODUCT_DETAILS: "/product/:productId",
   ORDER_DETAILS: "/order/:orderId",
 
