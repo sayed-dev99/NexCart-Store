@@ -60,6 +60,9 @@ const ProfilePage = () => {
   const { orders, total, loading, error, retry } = useOrders();
 
   const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [isEditingAvatar, setIsEditingAvatar] = useState(false);
+  const [avatarUrl, setAvatarUrl] = useState("");
+  const [isSavingAvatar, setIsSavingAvatar] = useState(false);
 
   // AuthContext is now the single source of truth.
   // No localStorage profile copy and no separate profile state.
@@ -98,6 +101,35 @@ const ProfilePage = () => {
    * The AuthContext updates its user state using the
    * user object returned by the backend.
    */
+  const handleAvatarSave = async () => {
+    if (isSavingAvatar) return;
+
+    const value = avatarUrl.trim();
+
+    try {
+      const parsedUrl = new URL(value);
+
+      if (parsedUrl.protocol !== "https:") {
+        throw new Error("Invalid image URL");
+      }
+    } catch {
+      toast.error("Please enter a valid HTTPS image URL.");
+      return;
+    }
+
+    setIsSavingAvatar(true);
+
+    try {
+      await updateProfile({ avatar: value });
+      toast.success("Profile picture updated successfully.");
+      setIsEditingAvatar(false);
+    } catch (error) {
+      toast.error(getErrorMessage(error));
+    } finally {
+      setIsSavingAvatar(false);
+    }
+  };
+
   const handleProfileSave = async (updates) => {
     try {
       const payload = {
@@ -240,12 +272,25 @@ const ProfilePage = () => {
           <div className="pointer-events-none absolute -right-16 -top-28 h-72 w-72 rounded-full bg-(--nc-primary-soft) blur-3xl" />
 
           <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
-            {/* Avatar is display-only until an image upload API is available. */}
-            <ProfileAvatar
-              username={profile.username}
-              avatar={profile.avatar}
-              editable={false}
-            />
+            <div className="flex flex-col items-center gap-2">
+              <ProfileAvatar
+                username={profile.username}
+                avatar={profile.avatar}
+                editable={false}
+              />
+
+              <button
+                type="button"
+                disabled={isSavingAvatar}
+                onClick={() => {
+                  setAvatarUrl(profile.avatar || "");
+                  setIsEditingAvatar(true);
+                }}
+                className="text-xs font-bold text-(--nc-primary) hover:underline disabled:opacity-50"
+              >
+                Change photo
+              </button>
+            </div>
 
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
@@ -290,6 +335,55 @@ const ProfilePage = () => {
             </Link>
           </div>
         </section>
+
+        {isEditingAvatar && (
+          <section className="rounded-3xl border border-(--nc-border) bg-(--nc-bg-card) p-5 sm:p-7">
+            <h2 className="text-lg font-extrabold text-(--nc-text-primary)">
+              Update profile picture
+            </h2>
+
+            <label
+              htmlFor="avatar-url"
+              className="mt-4 block text-sm font-bold text-(--nc-text-secondary)"
+            >
+              Image URL
+            </label>
+
+            <input
+              id="avatar-url"
+              type="url"
+              value={avatarUrl}
+              onChange={(event) => setAvatarUrl(event.target.value)}
+              placeholder="https://example.com/avatar.png"
+              disabled={isSavingAvatar}
+              className="mt-2 w-full rounded-xl border border-(--nc-border) bg-(--nc-bg-card) p-3 text-(--nc-text-primary)"
+            />
+
+            <p className="mt-2 text-xs text-(--nc-text-muted)">
+              Enter a valid HTTPS image URL.
+            </p>
+
+            <div className="mt-4 flex justify-end gap-3">
+              <button
+                type="button"
+                disabled={isSavingAvatar}
+                onClick={() => setIsEditingAvatar(false)}
+                className="rounded-xl border border-(--nc-border) px-5 py-3 text-sm text-(--nc-text-secondary)"
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                disabled={isSavingAvatar}
+                onClick={handleAvatarSave}
+                className="rounded-xl bg-(--nc-primary) px-5 py-3 text-sm font-bold text-[#071521] disabled:opacity-50"
+              >
+                {isSavingAvatar ? "Saving..." : "Save photo"}
+              </button>
+            </div>
+          </section>
+        )}
 
         {/* Shopping statistics */}
         <section
