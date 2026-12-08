@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useForm } from "react-hook-form";
 import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
@@ -14,38 +14,25 @@ const LoginPage = () => {
 
   const { login } = useAuth();
 
-  const [formData, setFormData] = useState({
-    email: "",
-    password: "",
+  const {
+    control,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+    mode: "onSubmit",
   });
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const handleChange = (event) => {
-    const { name, value } = event.target;
-
-    setFormData((previousData) => ({
-      ...previousData,
-      [name]: value,
-    }));
-  };
-
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-
-    const email = formData.email.trim();
-
-    if (!email || !formData.password) {
-      toast.error("Please enter your email and password.");
-      return;
-    }
+  const onSubmit = async (data) => {
+    const email = data.email.trim();
 
     try {
-      setIsSubmitting(true);
-
       await login({
         email,
-        password: formData.password,
+        password: data.password,
       });
 
       toast.success("Welcome back!");
@@ -60,17 +47,15 @@ const LoginPage = () => {
         "Unable to log in. Please try again.";
 
       toast.error(message);
-    } finally {
-      setIsSubmitting(false);
     }
   };
 
   return (
     <AuthLayout>
       <LoginForm
-        formData={formData}
-        onChange={handleChange}
-        onSubmit={handleSubmit}
+        control={control}
+        errors={errors}
+        onSubmit={handleSubmit(onSubmit)}
         isSubmitting={isSubmitting}
       />
     </AuthLayout>
