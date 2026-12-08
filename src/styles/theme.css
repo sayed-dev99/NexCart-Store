@@ -247,7 +247,7 @@ body {
 .nc-newsletter-form button:hover:not(:disabled) {
   background: var(--nc-button-hover-bg);
   color: var(--nc-button-text);
-  transform: translateY(-2px);
+  transform: none;
   box-shadow: var(--nc-button-hover-shadow);
   filter: none;
 }
@@ -257,7 +257,7 @@ body {
 :is(button, a)[class~="bg-[var(--nc-primary)]"]:active,
 .nc-primary-button:active,
 .nc-login-button:active {
-  transform: translateY(0);
+  transform: none;
 }
 
 /* Disabled state */
