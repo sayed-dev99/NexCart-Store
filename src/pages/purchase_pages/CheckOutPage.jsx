@@ -57,8 +57,6 @@ const CheckOutPage = () => {
   const [addressError, setAddressError] = useState("");
 
   useEffect(() => {
-    if (import.meta.env.DEV) {
-    }
   }, [paymentMethod]);
 
   // Load this customer's saved addresses.
@@ -256,8 +254,6 @@ const CheckOutPage = () => {
       return;
     }
 
-    if (import.meta.env.DEV) {
-    }
 
     setIsSubmitting(true);
 
@@ -279,8 +275,6 @@ const CheckOutPage = () => {
         customerNote: customerNote.trim() || undefined,
       };
 
-      if (import.meta.env.DEV) {
-      }
 
       const response = await placeOrder(orderData);
 
@@ -451,8 +445,6 @@ const CheckOutPage = () => {
             <PaymentMethodSelector
               value={paymentMethod}
               onChange={(method) => {
-                if (import.meta.env.DEV) {
-                }
                 setPaymentMethod(method);
                 setIsPaymentReady(false);
                 setNewCardMetadata(null);

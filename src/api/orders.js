@@ -38,8 +38,6 @@ export const placeOrder = async (orderData) => {
     );
   }
 
-  if (import.meta.env.DEV) {
-  }
 
   const response = await api.post("/orders", {
     shippingAddress: orderData.shippingAddress,
