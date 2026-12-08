@@ -4,7 +4,7 @@ import ScrollReveal from "../../components/home/ScrollReveal";
 import { SHIPPING_FACTS, SHIPPING_INFORMATION, SHIPPING_LINKS, SHIPPING_STEPS } from "../../constants/shipping";
 
 const ShippingPage = () => (
-  <main className="min-h-screen bg-[var(--nc-bg-primary)] px-4 py-8 sm:px-6 lg:px-8">
+  <main className="min-h-screen bg-transparent px-4 py-8 sm:px-6 lg:px-8">
     <div className="mx-auto max-w-6xl space-y-8">
       <InfoPageHeader {...SHIPPING_INFORMATION} icon="fa-truck-fast" action={{ label: "View my orders", path: SHIPPING_LINKS[0].path }} />
       <ScrollReveal>

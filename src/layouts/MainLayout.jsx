@@ -6,7 +6,7 @@ import Footer from "../components/layout/Footer";
 
 const MainLayout = () => {
   return (
-    <div className="flex min-h-screen flex-col bg-var(--nc-bg-primary)">
+    <div className="flex min-h-screen flex-col bg-transparent">
       {/* Promotional announcement */}
       <AnnouncementBar />
 

@@ -6,7 +6,7 @@
   min-height: 100vh;
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  background: var(--nc-bg-primary);
+  background: var(--nc-page-bg);
   color: var(--nc-text-primary);
   overflow: hidden;
   transition:

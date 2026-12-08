@@ -6,7 +6,7 @@ import { CONTACT_INFORMATION, CONTACT_OPTIONS, CONTACT_TOPICS } from "../../cons
 import { ROUTES } from "../../routes/routePaths";
 
 const ContactPage = () => (
-  <main className="min-h-screen bg-[var(--nc-bg-primary)] px-4 py-8 sm:px-6 lg:px-8">
+  <main className="min-h-screen bg-transparent px-4 py-8 sm:px-6 lg:px-8">
     <div className="mx-auto max-w-6xl space-y-8">
       <InfoPageHeader {...CONTACT_INFORMATION} icon="fa-headset" />
       <ScrollReveal>

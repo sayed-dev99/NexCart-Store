@@ -11,33 +11,33 @@
   color-scheme: dark;
 
   /* Backgrounds */
-  --nc-bg-primary: #0b1220;
-  --nc-bg-secondary: #111b2e;
-  --nc-bg-card: #172338;
-  --nc-bg-elevated: #1d2b42;
-  --nc-bg-hover: #22334c;
+  --nc-bg-primary: #141F30;
+  --nc-bg-secondary: #202C43;
+  --nc-bg-card: #1A2338;
+  --nc-bg-elevated: #2A3550;
+  --nc-bg-hover: #202C43;
 
   /* Brand */
-  --nc-primary: #00b8db;
-  --nc-primary-hover: #33cbe6;
-  --nc-primary-active: #008eaa;
+  --nc-primary: #00B8DB;
+  --nc-primary-hover: #0092B8;
+  --nc-primary-active: #0092B8;
   --nc-primary-soft: rgba(0, 184, 219, 0.12);
   --nc-primary-glow: rgba(0, 184, 219, 0.25);
 
   /* Text */
-  --nc-text-primary: #f4f7fb;
-  --nc-text-secondary: #a7b4c8;
-  --nc-text-muted: #718198;
+  --nc-text-primary: #F8FAFC;
+  --nc-text-secondary: #B6C0D0;
+  --nc-text-muted: #8B95A8;
 
   /* Borders */
-  --nc-border: #29384f;
-  --nc-border-hover: #3b526f;
+  --nc-border: #2A3550;
+  --nc-border-hover: #3C4A65;
 
   /* Status */
-  --nc-success: #22c55e;
-  --nc-warning: #f59e0b;
-  --nc-error: #ef4444;
-  --nc-info: #38bdf8;
+  --nc-success: #00C950;
+  --nc-warning: #F0B100;
+  --nc-error: #FB2C36;
+  --nc-info: #00B8DB;
   --nc-discount: #f97316;
 
   /* Shadows */
@@ -46,8 +46,8 @@
   --nc-shadow-lg: 0 16px 45px rgba(0, 0, 0, 0.3);
 
   /* Theme toggle */
-  --nc-toggle-bg: #172338;
-  --nc-toggle-border: #34445d;
+  --nc-toggle-bg: #1A2338;
+  --nc-toggle-border: #3C4A65;
   --nc-toggle-icon-bg: rgba(0, 184, 219, 0.13);
   --nc-toggle-glow: rgba(0, 184, 219, 0.2);
   --nc-toggle-indicator-bg: rgba(0, 184, 219, 0.12);
@@ -63,6 +63,21 @@
   --nc-transition-fast: 150ms ease;
   --nc-transition: 220ms ease;
   --nc-transition-smooth: 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  --nc-navbar-bg: #0C1525;
+  --nc-input-bg: #1A2338;
+  --nc-input-border: #64748B;
+  --nc-page-bg: 
+    radial-gradient(
+      ellipse at 12% 0%,
+      rgb(0 184 219 / 10%),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 95% 85%,
+      rgb(0 146 184 / 5%),
+      transparent 32%
+    ),
+    #141F30;
 }
 
 /* =========================================
@@ -73,27 +88,27 @@
   color-scheme: light;
 
   /* Backgrounds */
-  --nc-bg-primary: #f5f8fc;
-  --nc-bg-secondary: #ffffff;
-  --nc-bg-card: #ffffff;
-  --nc-bg-elevated: #edf3f8;
-  --nc-bg-hover: #e7f0f5;
+  --nc-bg-primary: #DCEAF7;
+  --nc-bg-secondary: #F8FAFC;
+  --nc-bg-card: #F7FCFF;
+  --nc-bg-elevated: #FFFFFF;
+  --nc-bg-hover: #E9F3FD;
 
   /* Brand */
-  --nc-primary: #00a5c5;
-  --nc-primary-hover: #008eaa;
-  --nc-primary-active: #00748b;
-  --nc-primary-soft: rgba(0, 165, 197, 0.1);
-  --nc-primary-glow: rgba(0, 165, 197, 0.18);
+  --nc-primary: #00B8DB;
+  --nc-primary-hover: #0092B8;
+  --nc-primary-active: #0092B8;
+  --nc-primary-soft: rgba(0, 184, 219, 0.1);
+  --nc-primary-glow: rgba(0, 184, 219, 0.18);
 
   /* Text */
-  --nc-text-primary: #101828;
-  --nc-text-secondary: #667085;
-  --nc-text-muted: #98a2b3;
+  --nc-text-primary: #0F172B;
+  --nc-text-secondary: #585C63;
+  --nc-text-muted: #8B95A8;
 
   /* Borders */
-  --nc-border: #e2e8f0;
-  --nc-border-hover: #cbd5e1;
+  --nc-border: #A5B4C3;
+  --nc-border-hover: #D1E5F2;
 
   /* Shadows */
   --nc-shadow: 0 8px 30px rgba(16, 24, 40, 0.06);
@@ -101,11 +116,26 @@
   --nc-shadow-lg: 0 16px 45px rgba(16, 24, 40, 0.1);
 
   /* Theme toggle */
-  --nc-toggle-bg: #ffffff;
-  --nc-toggle-border: #dce5ef;
-  --nc-toggle-icon-bg: rgba(0, 165, 197, 0.1);
-  --nc-toggle-glow: rgba(0, 165, 197, 0.15);
-  --nc-toggle-indicator-bg: rgba(0, 165, 197, 0.09);
+  --nc-toggle-bg: #F7FCFF;
+  --nc-toggle-border: #A5B4C3;
+  --nc-toggle-icon-bg: rgba(0, 184, 219, 0.1);
+  --nc-toggle-glow: rgba(0, 184, 219, 0.15);
+  --nc-toggle-indicator-bg: rgba(0, 184, 219, 0.09);
+  --nc-navbar-bg: rgb(247 252 255 / 94%);
+  --nc-input-bg: #FFFFFF;
+  --nc-input-border: #8195A8;
+  --nc-page-bg: 
+    radial-gradient(
+      ellipse at 8% 0%,
+      rgb(0 184 219 / 7%),
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 95% 90%,
+      rgb(0 146 184 / 4%),
+      transparent 32%
+    ),
+    #DCEAF7;
 }
 
 /* =========================================

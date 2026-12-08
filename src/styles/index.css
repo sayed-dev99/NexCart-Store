@@ -21,7 +21,7 @@ body {
     system-ui,
     -apple-system,
     sans-serif;
-  background: var(--nc-bg-primary);
+  background: var(--nc-page-bg);
   color: var(--nc-text-primary);
   transition:
     background-color 200ms ease,

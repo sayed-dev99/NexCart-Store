@@ -38,7 +38,7 @@ const Navbar = () => {
   `;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[var(--nc-border)] bg-[var(--nc-bg-secondary)] shadow-[var(--nc-shadow)]">
+    <header className="sticky top-0 z-50 w-full border-b border-[var(--nc-border)] bg-[var(--nc-navbar-bg)] shadow-[var(--nc-shadow)]">
       <div className="mx-auto flex min-h-[76px] max-w-7xl items-center gap-4 px-4 py-3 lg:gap-5 lg:px-6">
         {/* Logo */}
         <div className="shrink-0">
