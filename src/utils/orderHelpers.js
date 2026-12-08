@@ -8,10 +8,6 @@ export const ORDER_STATUSES = [
 
 export const ORDER_FILTERS = [
   { label: "All Orders", value: "all" },
-  { label: "Pending", value: "pending" },
-  { label: "Confirmed", value: "confirmed" },
-  { label: "Processing", value: "processing" },
-  { label: "Shipped", value: "shipped" },
   { label: "Delivered", value: "delivered" },
   { label: "Cancelled", value: "cancelled" },
 ];
