@@ -3,6 +3,7 @@ import { MapPin, Plus, X, Info, LoaderCircle } from "lucide-react";
 
 import AddressCard from "./AddressCard";
 import AddressForm from "./AddressForm";
+import ConfirmWishlistAction from "../wishlist/ConfirmWishlistAction";
 
 import {
   getUserAddresses,
@@ -34,6 +35,7 @@ const AddressSectionContent = ({ addresses = [], userId }) => {
   });
   const [userAddresses, setUserAddresses] = useState(initial.addresses);
   const [editingId, setEditingId] = useState(null);
+  const [pendingDelete, setPendingDelete] = useState(null);
   const [formData, setFormData] = useState(emptyAddress);
   const isLoading = false;
   const [isSaving, setIsSaving] = useState(false);
@@ -114,12 +116,6 @@ const AddressSectionContent = ({ addresses = [], userId }) => {
 
   const handleDelete = (addressId) => {
     if (!userId) return;
-
-    const confirmed = window.confirm(
-      "Are you sure you want to delete this address? This change will be saved in this browser's LocalStorage.",
-    );
-
-    if (!confirmed) return;
 
     try {
       const updatedAddresses = deleteUserAddress(userId, addressId);
@@ -253,11 +249,24 @@ const AddressSectionContent = ({ addresses = [], userId }) => {
               address={address}
               index={index}
               onEdit={() => openEdit(address)}
-              onDelete={() => handleDelete(address.id)}
+              onDelete={() => setPendingDelete(address)}
               onSetDefault={() => handleSetDefault(address.id)}
             />
           ))}
         </div>
+      )}
+
+      {pendingDelete && (
+        <ConfirmWishlistAction
+          title="Remove delivery address?"
+          message={`Are you sure you want to remove this address in ${pendingDelete.city}, ${pendingDelete.country}? This action cannot be undone.`}
+          busy={false}
+          onCancel={() => setPendingDelete(null)}
+          onConfirm={() => {
+            handleDelete(pendingDelete.id);
+            setPendingDelete(null);
+          }}
+        />
       )}
 
       {/* Add/Edit form */}
