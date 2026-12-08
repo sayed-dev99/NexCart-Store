@@ -210,20 +210,9 @@ body {
   --nc-button-text: #0F172B;
   --nc-button-radius: 10px;
 
-  --nc-button-gradient:
-    linear-gradient(
-      135deg,
-      #00B8DB 0%,
-      #0092B8 100%
-    );
+  --nc-button-bg: #00B8DB;
 
-  --nc-button-hover-gradient:
-    linear-gradient(
-      135deg,
-      #55D5EB,
-      #00B8DB,
-      #0092B8
-    );
+  --nc-button-hover-bg: #0092B8;
 
   --nc-button-shadow:
     0 4px 14px rgb(0 184 219 / 18%);
@@ -238,7 +227,7 @@ body {
 .nc-primary-button,
 .nc-login-button,
 .nc-newsletter-form button {
-  background: var(--nc-button-gradient);
+  background: var(--nc-button-bg);
   color: var(--nc-button-text);
   border-radius: var(--nc-button-radius);
   box-shadow: var(--nc-button-shadow);
@@ -256,7 +245,7 @@ body {
 .nc-primary-button:hover:not(:disabled),
 .nc-login-button:hover:not(:disabled),
 .nc-newsletter-form button:hover:not(:disabled) {
-  background: var(--nc-button-hover-gradient);
+  background: var(--nc-button-hover-bg);
   color: var(--nc-button-text);
   transform: translateY(-2px);
   box-shadow: var(--nc-button-hover-shadow);
