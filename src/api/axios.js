@@ -42,6 +42,22 @@ api.interceptors.response.use(
     }
 
     const status = error.response?.status;
+
+    // End the current session when its JWT is rejected.
+    const currentToken = window.localStorage.getItem(AUTH_TOKEN_KEY);
+    const requestToken = error.config?.headers?.Authorization;
+    const requestUrl = error.config?.url || "";
+
+    if (
+      status === 401 &&
+      currentToken &&
+      requestToken === `Bearer ${currentToken}` &&
+      !requestUrl.includes("/auth/login")
+    ) {
+      window.localStorage.removeItem(AUTH_TOKEN_KEY);
+      window.dispatchEvent(new Event("nexcart:session-expired"));
+    }
+
     const data = error.response?.data;
 
     const backendMessage =

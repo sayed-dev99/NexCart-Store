@@ -140,6 +140,26 @@ export const AuthProvider = ({ children }) => {
     return () => { active = false; };
   }, []);
 
+  // Synchronize React authentication state with session expiration.
+  useEffect(() => {
+    const handleSessionExpired = () => {
+      setUser(null);
+      setIsLoading(false);
+    };
+
+    window.addEventListener(
+      "nexcart:session-expired",
+      handleSessionExpired,
+    );
+
+    return () => {
+      window.removeEventListener(
+        "nexcart:session-expired",
+        handleSessionExpired,
+      );
+    };
+  }, []);
+
   const value = useMemo(
     () => ({
       user,
