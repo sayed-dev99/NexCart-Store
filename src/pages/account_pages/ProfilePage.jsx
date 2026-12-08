@@ -14,6 +14,13 @@ import {
 } from "lucide-react";
 
 import { useAuth } from "../../hooks/useAuth";
+import useOrders from "../../hooks/useOrders";
+import {
+  formatCurrency,
+  formatDate,
+  getOrderId,
+} from "../../utils/orderHelpers";
+import OrderStatusBadge from "../../components/orders/OrderStatusBadge";
 import { ROUTES } from "../../routes/routePaths";
 import { formatMemberSince } from "../../data/profile";
 
@@ -22,35 +29,6 @@ import ProfileContent from "../../components/profile/ProfileContent";
 import ProfileSidebar from "../../components/profile/ProfileSidebar";
 
 import "../../styles/profile-toasts.css";
-
-// Temporary preview data.
-// We'll replace this with real orders from the backend later.
-const demoOrders = [
-  {
-    id: "NC-2048",
-    date: "Nov 24, 2026",
-    status: "Delivered",
-    total: 124.5,
-  },
-  {
-    id: "NC-1982",
-    date: "Oct 08, 2026",
-    status: "Delivered",
-    total: 86.0,
-  },
-  {
-    id: "NC-1764",
-    date: "Sep 15, 2026",
-    status: "Delivered",
-    total: 59.99,
-  },
-];
-
-const money = (value) =>
-  new Intl.NumberFormat(undefined, {
-    style: "currency",
-    currency: "USD",
-  }).format(value);
 
 const getErrorMessage = (error) => {
   if (error.response?.data?.message) {
@@ -79,6 +57,7 @@ const getErrorMessage = (error) => {
 const ProfilePage = () => {
   const { user, updateProfile, logout } = useAuth();
   const navigate = useNavigate();
+  const { orders, total, loading, error, retry } = useOrders();
 
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
@@ -98,13 +77,16 @@ const ProfilePage = () => {
     [user],
   );
 
-  const orderStats = useMemo(
-    () => ({
-      count: demoOrders.length,
-      spent: demoOrders.reduce((total, order) => total + order.total, 0),
-    }),
-    [],
-  );
+  const recentOrders = orders.slice(0, 3);
+
+  const recentTotal = recentOrders
+    .filter((order) =>
+      !["cancelled", "returned"].includes(order.status?.toLowerCase())
+    )
+    .reduce(
+      (sum, order) => sum + (Number(order.totalPrice) || 0),
+      0
+    );
 
   /**
    * Update the actual customer profile through the API.
@@ -317,16 +299,16 @@ const ProfilePage = () => {
           <StatCard
             icon={Package}
             label="Orders placed"
-            value={orderStats.count}
-            note="Sample dashboard data"
+            value={loading || error ? "—" : total}
+            note="Your order history"
             tone="cyan"
           />
 
           <StatCard
             icon={WalletCards}
-            label="Total spent"
-            value={money(orderStats.spent)}
-            note="Illustrative purchase history"
+            label="Recent order total"
+            value={loading || error ? "—" : formatCurrency(recentTotal)}
+            note="Latest 3 orders, excluding cancelled and returned"
             tone="violet"
           />
 
@@ -408,38 +390,61 @@ const ProfilePage = () => {
               </div>
 
               <div className="divide-y divide-(--nc-border)">
-                {demoOrders.map((order) => (
+                {loading && (
+                  <p role="status" className="py-5 text-sm text-(--nc-text-muted)">
+                    Loading your orders...
+                  </p>
+                )}
+
+                {!loading && error && (
+                  <div role="alert" className="py-4">
+                    <p className="text-sm text-red-500">{error}</p>
+                    <button
+                      type="button"
+                      onClick={retry}
+                      className="mt-2 text-sm font-bold text-(--nc-primary)"
+                    >
+                      Try again
+                    </button>
+                  </div>
+                )}
+
+                {!loading && !error && recentOrders.length === 0 && (
+                  <div className="py-6 text-center">
+                    <Package size={28} className="mx-auto mb-3 text-(--nc-text-muted)" />
+                    <p className="text-sm text-(--nc-text-muted)">
+                      You haven't placed any orders yet.
+                    </p>
+                  </div>
+                )}
+
+                {!loading && !error && recentOrders.map((order) => (
                   <div
-                    key={order.id}
+                    key={order._id}
                     className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
                   >
                     <div>
                       <p className="text-sm font-bold text-(--nc-text-primary)">
-                        {order.id}
+                        {getOrderId(order._id)}
                       </p>
 
                       <p className="mt-1 text-xs text-(--nc-text-muted)">
-                        {order.date}
+                        {formatDate(order.createdAt)}
                       </p>
                     </div>
 
                     <div className="flex items-center gap-4">
-                      <span className="rounded-full bg-emerald-400/10 px-2.5 py-1 text-[10px] font-bold text-emerald-400">
-                        {order.status}
-                      </span>
+                      <OrderStatusBadge status={order.status} />
 
                       <span className="min-w-20 text-right text-sm font-extrabold text-(--nc-text-primary)">
-                        {money(order.total)}
+                        {formatCurrency(order.totalPrice)}
                       </span>
                     </div>
                   </div>
                 ))}
               </div>
 
-              <p className="mt-4 rounded-lg border border-amber-400/20 bg-amber-400/5 px-3 py-2 text-[11px] leading-5 text-amber-300">
-                Preview only: these orders and spending totals are sample data.
-                We'll connect this section to your real orders API next.
-              </p>
+              
             </section>
 
             {/* Profile settings */}
