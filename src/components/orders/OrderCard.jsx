@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import OrderStatusBadge from "./OrderStatusBadge";
+import ConfirmWishlistAction from "../wishlist/ConfirmWishlistAction";
 import OrderStatusTracker from "./OrderStatusTracker";
 
 import {
@@ -258,37 +259,17 @@ const OrderCard = ({ order, detailsPath, onCancel, cancelling }) => {
 
         {/* Cancel confirmation */}
         {confirmCancel && (
-          <div className="rounded-xl border border-rose-500/20 bg-rose-500/5 p-4">
-            <p className="font-semibold text-[var(--nc-text-primary)]">
-              Cancel this order?
-            </p>
-            <p className="mt-1 text-sm text-[var(--nc-text-secondary)]">
-              This action will send a cancellation request for this order.
-            </p>
-
-            <div className="mt-4 flex flex-wrap justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setConfirmCancel(false)}
-                disabled={cancelling}
-                className="rounded-lg border border-[var(--nc-border)] px-4 py-2 text-sm font-medium text-[var(--nc-text-secondary)] hover:bg-[var(--nc-bg-hover)]"
-              >
-                Keep order
-              </button>
-
-              <button
-                type="button"
-                onClick={async () => {
-                  await onCancel(order._id);
-                  setConfirmCancel(false);
-                }}
-                disabled={cancelling}
-                className="rounded-lg bg-rose-500 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-rose-600 disabled:opacity-50"
-              >
-                {cancelling ? "Cancelling..." : "Confirm cancellation"}
-              </button>
-            </div>
-          </div>
+          <ConfirmWishlistAction
+            title="Cancel this order?"
+            message={`Are you sure you want to cancel order #${getOrderId(order._id)}? This action cannot be undone.`}
+            busy={cancelling}
+            onCancel={() => setConfirmCancel(false)}
+            onConfirm={async () => {
+              if (cancelling) return;
+              await onCancel(order._id);
+              setConfirmCancel(false);
+            }}
+          />
         )}
       </div>
     </article>
