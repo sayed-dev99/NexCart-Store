@@ -729,6 +729,32 @@ header .nc-navbar-link svg {
 
 
 
+
+/* NAVBAR LIGHT AND DARK COLOR CONTRAST */
+
+:root {
+  --nc-navbar-content-color: #67E8F9;
+}
+
+[data-theme="light"] {
+  --nc-navbar-content-color: #007A99;
+}
+
+header .nc-navbar-link,
+header .nc-navbar-link:hover,
+header .nc-navbar-link[aria-current="page"],
+header .nc-navbar-link:not([aria-current="page"]):hover,
+header .nc-navbar-link span,
+header .nc-navbar-link i,
+header .nc-navbar-link svg {
+  color: var(--nc-navbar-content-color) !important;
+}
+
+
+
+
+
+
 @media (max-width: 767px) {
   header .nc-navbar-link {
     padding-inline: 10px !important;
