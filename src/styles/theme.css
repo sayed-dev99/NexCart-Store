@@ -673,3 +673,69 @@ header .nc-navbar-link svg {
   rotate: none !important;
   transition: none !important;
 }
+
+/* NAVBAR ICON SIZE AND CENTER ALIGNMENT */
+
+header .nc-navbar-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 20px !important;
+  gap: 10px !important;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+header .nc-navbar-link > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  flex-shrink: 0;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+header .nc-navbar-link i {
+  font-size: 20px !important;
+  line-height: 1;
+  margin: 0 !important;
+}
+
+header .nc-navbar-link svg {
+  width: 22px !important;
+  height: 22px !important;
+  flex-shrink: 0;
+}
+
+
+
+
+
+/* NAVBAR ICON COLORS */
+
+:root {
+  --nc-navbar-icon-color: #7DD3FC;
+}
+
+[data-theme="light"] {
+  --nc-navbar-icon-color: #1E3A5F;
+}
+
+header .nc-navbar-link i,
+header .nc-navbar-link svg {
+  color: #007A99 !important;
+}
+
+
+
+
+
+@media (max-width: 767px) {
+  header .nc-navbar-link {
+    padding-inline: 10px !important;
+    gap: 6px !important;
+  }
+}
