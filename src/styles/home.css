@@ -359,3 +359,19 @@
     max-width: 100%;
   }
 }
+
+/* HOMEPAGE CATEGORY SECTION BACKGROUND */
+
+:root {
+  --nc-category-section-bg: #202C43;
+}
+
+[data-theme="light"] {
+  --nc-category-section-bg: #F7FCFF;
+}
+
+.nc-homepage #categories {
+  background: var(--nc-category-section-bg);
+  border-top: 1px solid var(--nc-border);
+  border-bottom: 1px solid var(--nc-border);
+}
