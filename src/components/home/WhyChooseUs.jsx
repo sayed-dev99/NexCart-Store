@@ -28,7 +28,7 @@ const benefits = [
 
 const WhyChooseUs = () => {
   return (
-    <section className="nc-section px-4 py-24 sm:px-6">
+    <section className="nc-section nc-benefits-section px-4 py-20 sm:px-6">
       <div className="mx-auto max-w-7xl">
         <ScrollReveal className="mb-14 text-center">
           <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.25em] text-[var(--nc-primary)]">

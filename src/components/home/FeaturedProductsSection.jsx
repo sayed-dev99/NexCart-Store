@@ -6,7 +6,7 @@ import ScrollReveal from "./ScrollReveal";
 
 const FeaturedProductsSection = ({ products = [], isLoading = false }) => {
   return (
-    <section className="nc-section px-4 py-24 sm:px-6">
+    <section className="nc-section nc-featured-section px-4 py-16 sm:px-6">
       <div className="mx-auto max-w-7xl">
         <ScrollReveal className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>

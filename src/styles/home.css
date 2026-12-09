@@ -393,3 +393,15 @@
 #categories .nc-category-card:hover {
   border-color: #00B8DB;
 }
+
+/* HOMEPAGE ALTERNATING SECTION BACKGROUNDS */
+
+.nc-homepage .nc-featured-section {
+  background: var(--nc-bg-primary);
+}
+
+.nc-homepage .nc-benefits-section {
+  background: var(--nc-category-section-bg);
+  border-top: 1px solid var(--nc-border);
+  border-bottom: 1px solid var(--nc-border);
+}

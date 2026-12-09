@@ -30,7 +30,7 @@ const steps = [
 
 const HowItWorks = () => {
   return (
-    <section className="nc-process-section px-4 py-24 sm:px-6">
+    <section className="nc-process-section px-4 py-20 sm:px-6">
       <div className="mx-auto max-w-7xl">
         <ScrollReveal className="mb-16 text-center">
           <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.25em] text-[var(--nc-primary)]">
