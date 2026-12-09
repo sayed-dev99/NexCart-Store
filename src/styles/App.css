@@ -111,7 +111,7 @@ h2 {
 .hero h1 em,
 h2 em {
   color: var(--nc-primary);
-  font-family: Georgia, serif;
+  font-family: var(--nc-font);
   font-weight: 400;
 }
 .hero-text {
