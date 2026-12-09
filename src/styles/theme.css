@@ -617,3 +617,15 @@ select {
   font-family: inherit;
 }
 
+
+
+/* GLOBAL BUTTON TYPOGRAPHY */
+
+button,
+[role="button"],
+a[class~="bg-[var(--nc-primary)]"],
+.nc-primary-button,
+.nc-login-button,
+.nc-newsletter-form button {
+  font-weight: 700 !important;
+}
