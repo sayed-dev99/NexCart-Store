@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { toast } from "react-toastify";
 
 import ScrollReveal from "./ScrollReveal";
@@ -21,13 +21,11 @@ const NewsletterSection = () => {
     <section className="px-4 py-20 sm:px-6">
       <div className="mx-auto max-w-7xl">
         <ScrollReveal>
-          <div className="nc-newsletter relative overflow-hidden rounded-3xl px-6 py-16 text-center sm:px-12">
+          <div className="nc-newsletter relative overflow-hidden rounded-3xl px-6 py-10 text-center sm:px-12">
             <div className="nc-newsletter-orbit" />
 
             <div className="relative z-10 mx-auto max-w-2xl">
-              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/20 bg-white/10">
-                <Mail size={29} className="text-white" />
-              </div>
+
 
               <p className="text-xs font-extrabold uppercase tracking-[0.3em] text-white/80">
                 Stay in the loop
@@ -37,9 +35,8 @@ const NewsletterSection = () => {
                 Stay Updated.
               </h2>
 
-              <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-white/80 sm:text-base">
-                Get the latest news, exciting arrivals, and exclusive shopping
-                updates from NexCart.
+              <p className="mx-auto mt-5 max-w-full text-sm leading-7 text-white/80 sm:text-base lg:whitespace-nowrap">
+                Get the latest news, exciting arrivals, and exclusive shopping updates from NexCart.
               </p>
 
               <form
@@ -65,8 +62,8 @@ const NewsletterSection = () => {
                 </button>
               </form>
 
-              <p className="mt-5 text-xs text-white/70">
-                No spam. Just updates from NexCart.
+              <p className="mt-5 text-xs text-white/90">
+                No spam! Just updates from NexCart
               </p>
             </div>
           </div>

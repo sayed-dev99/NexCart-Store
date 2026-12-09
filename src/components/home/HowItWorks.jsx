@@ -53,7 +53,7 @@ const HowItWorks = () => {
             return (
               <ScrollReveal key={step.number} delay={index * 120}>
                 <div className="relative h-full rounded-2xl border border-[var(--nc-border)] bg-[var(--nc-bg-card)] p-8 text-center">
-                  <span className="absolute right-6 top-5 text-4xl font-black text-[var(--nc-primary)]/10">
+                  <span className="nc-process-step-number absolute right-6 top-5 text-3xl font-black">
                     {step.number}
                   </span>
 

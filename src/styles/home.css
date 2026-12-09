@@ -268,8 +268,24 @@
    PROCESS
 ========================================= */
 
+/* HOW IT WORKS SECTION */
+
+:root {
+  --nc-process-bg: #141F30;
+  --nc-process-number: #67E8F9;
+}
+
+[data-theme="light"] {
+  --nc-process-bg: #E0F2F8;
+  --nc-process-number: #007A99;
+}
+
 .nc-process-section {
-  background: var(--nc-bg-secondary);
+  background: var(--nc-process-bg);
+}
+
+.nc-process-step-number {
+  color: var(--nc-process-number);
 }
 
 /* =========================================
