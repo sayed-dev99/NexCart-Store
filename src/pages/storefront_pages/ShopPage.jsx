@@ -224,12 +224,13 @@ const ShopPage = () => {
 
         {/* Search and sorting toolbar */}
         <section className="mb-7 flex flex-col gap-3 rounded-2xl border border-[var(--nc-border)] bg-[var(--nc-bg-card)] p-3 shadow-sm sm:p-4 xl:flex-row xl:items-center">
-          <div className="flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-primary)] px-4 transition focus-within:border-[var(--nc-primary)] focus-within:ring-2 focus-within:ring-[var(--nc-primary)]/10">
+          <div className="nc-unified-search flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-primary)] px-4 transition focus-within:border-[var(--nc-primary)] focus-within:ring-2 focus-within:ring-[var(--nc-primary)]/10">
             <Search
               size={18}
               className="shrink-0 text-[var(--nc-text-muted)]"
             />
             <input
+              type="search"
               value={searchInput}
               onChange={(event) => setSearchInput(event.target.value)}
               placeholder="Search products by name..."

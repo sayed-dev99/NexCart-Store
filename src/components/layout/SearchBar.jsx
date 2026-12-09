@@ -10,12 +10,39 @@ const SearchBar = ({
 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const inputRef = useRef(null);
+  const searchRef = useRef(null);
+  const toggleRef = useRef(null);
 
   // Focus the input when the search expands.
   useEffect(() => {
     if (isExpanded) {
       inputRef.current?.focus();
     }
+  }, [isExpanded]);
+
+  useEffect(() => {
+    if (!isExpanded) return;
+
+    const handleOutsideClick = (event) => {
+      if (
+        searchRef.current &&
+        !searchRef.current.contains(event.target)
+      ) {
+        setIsExpanded(false);
+      }
+    };
+
+    document.addEventListener(
+      "pointerdown",
+      handleOutsideClick
+    );
+
+    return () => {
+      document.removeEventListener(
+        "pointerdown",
+        handleOutsideClick
+      );
+    };
   }, [isExpanded]);
 
   const handleSubmit = (event) => {
@@ -29,26 +56,30 @@ const SearchBar = ({
     }
 
     onSubmit?.(query);
+    inputRef.current?.blur();
+    setIsExpanded(false);
   };
 
   const handleClear = () => {
     onChange?.("");
-    inputRef.current?.focus();
+    setIsExpanded(false);
+    toggleRef.current?.focus();
   };
 
   const handleKeyDown = (event) => {
     if (event.key === "Escape") {
-      onChange?.("");
-      setIsExpanded(false);
+      event.preventDefault();
+      handleClear();
     }
   };
 
   return (
     <form
+      ref={searchRef}
       onSubmit={handleSubmit}
       role="search"
       className={`
-        relative flex h-11 shrink-0 items-center overflow-hidden
+        nc-unified-search relative flex h-11 shrink-0 items-center overflow-hidden
         rounded-full border
         border-[var(--nc-border)]
         bg-[var(--nc-bg-card)]
@@ -62,6 +93,7 @@ const SearchBar = ({
     >
       {/* Search toggle / submit */}
       <button
+        ref={toggleRef}
         type={isExpanded ? "submit" : "button"}
         onClick={() => {
           if (!isExpanded) {
@@ -105,7 +137,7 @@ const SearchBar = ({
         <button
           type="button"
           onClick={handleClear}
-          aria-label="Clear search"
+          aria-label="Close search"
           className="
             mr-3 grid h-7 w-7 shrink-0 place-items-center
             rounded-full text-[var(--nc-text-muted)]
