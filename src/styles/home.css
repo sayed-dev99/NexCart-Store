@@ -375,3 +375,21 @@
   border-top: 1px solid var(--nc-border);
   border-bottom: 1px solid var(--nc-border);
 }
+
+/* CATEGORY CARD BORDER CONTRAST */
+
+:root {
+  --nc-category-card-border: #52647D;
+}
+
+[data-theme="light"] {
+  --nc-category-card-border: #8195A8;
+}
+
+#categories .nc-category-card {
+  border: 1.5px solid var(--nc-category-card-border);
+}
+
+#categories .nc-category-card:hover {
+  border-color: #00B8DB;
+}

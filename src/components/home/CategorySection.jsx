@@ -1,4 +1,4 @@
-import { ArrowUpRight, Laptop, ShoppingBag } from "lucide-react";
+import { ArrowUpRight, Laptop, ShoppingBag, Layers } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import ScrollReveal from "./ScrollReveal";
@@ -18,8 +18,22 @@ const CategorySection = ({ categories = [], isLoading = false }) => {
     return ShoppingBag;
   };
 
+  const displayCategories = categories.length === 2
+    ? [
+        ...categories,
+        {
+          name: "All Products",
+          count: categories.reduce(
+            (total, category) => total + (Number(category.count) || 0),
+            0
+          ),
+          isAllProducts: true,
+        },
+      ]
+    : categories;
+
   return (
-    <section id="categories" className="nc-section px-4 py-24 sm:px-6">
+    <section id="categories" className="nc-section px-4 py-16 sm:px-6">
       <div className="mx-auto max-w-7xl">
         <ScrollReveal className="mb-14 text-center">
           <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.3em] text-[var(--nc-primary)]">
@@ -48,13 +62,19 @@ const CategorySection = ({ categories = [], isLoading = false }) => {
           </div>
         ) : categories.length ? (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {categories.map((category, index) => {
-              const Icon = getCategoryIcon(category.name);
+            {displayCategories.map((category, index) => {
+              const Icon = category.isAllProducts
+                ? Layers
+                : getCategoryIcon(category.name);
 
               return (
                 <ScrollReveal key={category.name} delay={index * 100}>
                   <Link
-                    to={`/shop?category=${encodeURIComponent(category.name)}`}
+                    to={
+                      category.isAllProducts
+                        ? "/shop"
+                        : `/shop?category=${encodeURIComponent(category.name)}`
+                    }
                     className="nc-category-card group flex min-h-52 flex-col justify-between rounded-2xl border border-[var(--nc-border)] bg-[var(--nc-bg-card)] p-7"
                   >
                     <div className="flex items-start justify-between">
