@@ -8,11 +8,7 @@ const RegisterForm = ({ formData, onChange, onSubmit, isSubmitting }) => {
   return (
     <div className="nc-login-card nc-register-card">
       <div className="nc-login-heading">
-        <div className="nc-login-icon">
-          <i className="fa-solid fa-user-plus" />
-        </div>
-
-        <span className="nc-login-eyebrow">JOIN NEXCART</span>
+<span className="nc-login-eyebrow">JOIN NEXCART</span>
 
         <h1>Create your account</h1>
 

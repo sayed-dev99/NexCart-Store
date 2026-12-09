@@ -954,3 +954,195 @@ Register Page
   box-shadow: none;
   transform: none;
 }
+
+/* COMPACT LOGIN AND REGISTER DESIGN */
+
+:root {
+  --nc-auth-focus: #00B8DB;
+  --nc-auth-back-color: #B6C0D0;
+}
+
+[data-theme="light"] {
+  --nc-auth-focus: #007A99;
+  --nc-auth-back-color: #334155;
+}
+
+/* Reduce overall page spacing */
+
+.nc-auth-content {
+  padding-top: 18px;
+  padding-bottom: 12px;
+}
+
+.nc-auth-form-wrapper {
+  padding: 16px 0;
+}
+
+.nc-auth-footer {
+  padding-top: 12px;
+}
+
+/* Compact branding panel */
+
+.nc-auth-brand-panel {
+  padding-block: 28px;
+}
+
+.nc-brand-message {
+  margin-top: clamp(28px, 6vh, 55px);
+}
+
+.nc-brand-message h2 {
+  margin-top: 16px;
+}
+
+.nc-brand-message p {
+  margin-top: 14px;
+  line-height: 1.6;
+}
+
+.nc-brand-features {
+  margin-top: 25px;
+  gap: 14px;
+}
+
+.nc-brand-bottom {
+  margin-top: 28px;
+  padding-top: 14px;
+}
+
+/* Compact cards */
+
+.nc-login-card {
+  padding: 24px;
+}
+
+.nc-login-heading {
+  margin-bottom: 18px;
+}
+
+.nc-login-heading h1 {
+  margin-top: 6px;
+  line-height: 1.2;
+}
+
+.nc-login-heading p {
+  margin-top: 5px;
+  line-height: 1.5;
+}
+
+/* Compact forms */
+
+.nc-login-form {
+  gap: 12px;
+}
+
+.nc-form-group {
+  gap: 6px;
+}
+
+.nc-password-group {
+  gap: 7px;
+}
+
+.nc-input-wrapper .nc-form-input {
+  min-height: 44px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  border-width: 1px;
+}
+
+/* Stronger input focus without layout movement */
+
+.nc-input-wrapper .nc-form-input:focus {
+  border-color: var(--nc-auth-focus);
+  box-shadow:
+    0 0 0 1px var(--nc-auth-focus),
+    0 0 0 3px rgb(0 122 153 / 12%);
+  outline: none;
+}
+
+.nc-input-wrapper:focus-within .nc-input-icon {
+  color: var(--nc-auth-focus);
+}
+
+/* Preserve validation error colors */
+
+.nc-input-wrapper .nc-form-input[aria-invalid="true"]:focus {
+  border-color: var(--nc-error);
+  box-shadow: 0 0 0 2px var(--nc-error);
+}
+
+/* Compact solid buttons */
+
+.nc-login-button {
+  min-height: 46px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  margin-top: 2px;
+  font-weight: 700;
+  background-image: none;
+  transform: none;
+}
+
+/* Reduce spacing below the forms */
+
+.nc-login-divider {
+  margin: 15px 0 12px;
+}
+
+.nc-register-card .nc-login-security {
+  margin-top: 12px;
+}
+
+.nc-register-prompt,
+.nc-register-card .nc-register-prompt {
+  margin-top: 14px;
+  padding-top: 12px;
+}
+
+.nc-register-password-hint {
+  margin-top: 0;
+}
+
+/* Darker Back to store link */
+
+.nc-auth-back {
+  color: var(--nc-auth-back-color);
+  font-weight: 700;
+}
+
+.nc-auth-back i {
+  color: inherit;
+}
+
+.nc-auth-back:hover {
+  color: var(--nc-auth-focus);
+}
+
+/* Responsive adjustments */
+
+@media (max-width: 760px) {
+  .nc-auth-content {
+    padding: 14px 16px;
+    min-height: 100dvh;
+  }
+
+  .nc-auth-form-wrapper {
+    padding: 16px 0;
+  }
+
+  .nc-login-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 400px) {
+  .nc-auth-content {
+    padding-inline: 12px;
+  }
+
+  .nc-login-card {
+    padding: 18px 14px;
+  }
+}

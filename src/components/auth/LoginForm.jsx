@@ -9,11 +9,7 @@ const LoginForm = ({ control, errors, onSubmit, isSubmitting }) => {
   return (
     <div className="nc-login-card">
       <div className="nc-login-heading">
-        <div className="nc-login-icon">
-          <i className="fa-solid fa-user-lock" />
-        </div>
-
-        <span className="nc-login-eyebrow">WELCOME BACK</span>
+<span className="nc-login-eyebrow">WELCOME BACK</span>
 
         <h1>Sign in to your account</h1>
 
