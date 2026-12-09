@@ -18,7 +18,7 @@ const NewsletterSection = () => {
   };
 
   return (
-    <section className="px-4 py-20 sm:px-6">
+    <section className="px-4 py-14 sm:px-6">
       <div className="mx-auto max-w-7xl">
         <ScrollReveal>
           <div className="nc-newsletter relative overflow-hidden rounded-3xl px-6 py-10 text-center sm:px-12">
