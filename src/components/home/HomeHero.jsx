@@ -61,27 +61,16 @@ const HomeHero = () => {
         </div>
 
         <ScrollReveal direction="right" delay={200}>
-          <div className="nc-hero-visual relative mx-auto flex aspect-square w-full max-w-lg items-center justify-center">
-            <div className="nc-hero-orbit nc-hero-orbit-one" />
-            <div className="nc-hero-orbit nc-hero-orbit-two" />
-
-            <div className="nc-hero-center relative z-10 flex h-48 w-48 items-center justify-center rounded-full border border-[var(--nc-primary)]/30 sm:h-64 sm:w-64">
-              <ShoppingBag
-                className="text-[var(--nc-primary)]"
-                size={100}
-                strokeWidth={1}
-              />
-            </div>
-
-            <div className="nc-hero-floating nc-hero-floating-one">
-              <Sparkles size={22} />
-              <span>Discover more</span>
-            </div>
-
-            <div className="nc-hero-floating nc-hero-floating-two">
-              <ShoppingBag size={22} />
-              <span>Shop smarter</span>
-            </div>
+          <div className="relative mx-auto flex w-full items-center justify-center">
+            <img
+              src={`${import.meta.env.BASE_URL}logo/hero-electronics.png`}
+              alt="Modern electronics and mobile accessories"
+              className="nc-hero-product-image"
+              loading="eager"
+              fetchPriority="high"
+              width={1448}
+              height={1086}
+            />
           </div>
         </ScrollReveal>
       </div>
