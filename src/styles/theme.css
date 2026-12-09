@@ -714,16 +714,12 @@ header .nc-navbar-link svg {
 
 
 
-/* NAVBAR ICON COLORS */
+/* NAVBAR ICON AND TEXT COLORS */
 
-:root {
-  --nc-navbar-icon-color: #7DD3FC;
-}
-
-[data-theme="light"] {
-  --nc-navbar-icon-color: #1E3A5F;
-}
-
+header .nc-navbar-link,
+header .nc-navbar-link:hover,
+header .nc-navbar-link[aria-current="page"],
+header .nc-navbar-link span,
 header .nc-navbar-link i,
 header .nc-navbar-link svg {
   color: #007A99 !important;
