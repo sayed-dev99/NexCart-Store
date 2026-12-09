@@ -629,3 +629,47 @@ a[class~="bg-[var(--nc-primary)]"],
 .nc-newsletter-form button {
   font-weight: 700 !important;
 }
+
+/* NAVBAR DARKER HOVER SYSTEM */
+
+:root {
+  --nc-navbar-link-hover: #354863;
+}
+
+[data-theme="light"] {
+  --nc-navbar-link-hover: #BDD8EB;
+}
+
+/* Navigation button hover and active state */
+
+header .nc-navbar-link:hover,
+header .nc-navbar-link[aria-current="page"] {
+  background-color: var(--nc-navbar-link-hover) !important;
+  color: var(--nc-text-primary) !important;
+}
+
+/* Keep navigation buttons stationary */
+
+header .nc-navbar-link {
+  font-weight: 700;
+  transform: none !important;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+/* Disable independent icon hover effects */
+
+header .nc-navbar-link > span:first-child,
+header .nc-navbar-link:hover > span:first-child,
+header .nc-navbar-link i,
+header .nc-navbar-link svg {
+  background: transparent !important;
+  color: inherit !important;
+  box-shadow: none !important;
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  rotate: none !important;
+  transition: none !important;
+}

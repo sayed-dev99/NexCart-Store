@@ -25,7 +25,7 @@ const Navbar = () => {
   };
 
   const getNavLinkClass = ({ isActive }) => `
-    group relative flex shrink-0 items-center justify-center gap-2
+    nc-navbar-link group relative flex shrink-0 items-center justify-center gap-2
     rounded-xl px-3 py-2.5 text-xs font-semibold
     transition-all duration-200 xl:px-4 xl:text-sm
     ${
@@ -57,7 +57,7 @@ const Navbar = () => {
               end={link.end}
               className={getNavLinkClass}
             >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-200 group-hover:bg-[var(--nc-primary)]/10">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-200 ">
                 <i
                   className={`fa-solid ${link.icon} text-[15px]`}
                   aria-hidden="true"
