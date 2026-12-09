@@ -14,14 +14,11 @@ const NavbarActions = ({ className = "" }) => {
     <div
       className={`
         flex shrink-0 items-center gap-2
-        rounded-2xl border border-[var(--nc-border)]
-        bg-[var(--nc-bg-secondary)]
-        p-2 shadow-[var(--nc-shadow)]
         ${className}
       `}
     >
       <div className="grid h-11 w-11 place-items-center rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-hover)]">
-        <DarkMode size="md" showIndicator={false} />
+        <DarkMode size="md" showIndicator={false} className="nc-navbar-theme-toggle" />
       </div>
 
       <NavbarActionButton

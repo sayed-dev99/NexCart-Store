@@ -371,3 +371,63 @@
     transform: none;
   }
 }
+
+/* UNIFIED NAVBAR THEME TOGGLE */
+
+.theme_toggle.nc-navbar-theme-toggle {
+  background: var(--nc-bg-card);
+  border: 1px solid var(--nc-border);
+  border-radius: 12px;
+  color: var(--nc-text-secondary);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+  transform: none !important;
+
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.theme_toggle.nc-navbar-theme-toggle:hover {
+  background: var(--nc-primary-soft);
+  border-color: var(--nc-primary);
+  color: var(--nc-primary);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+  transform: none !important;
+}
+
+.theme_toggle.nc-navbar-theme-toggle:active {
+  transform: none !important;
+  box-shadow: none;
+}
+
+/* Remove decorative hover effects */
+
+.nc-navbar-theme-toggle::before,
+.nc-navbar-theme-toggle::after {
+  display: none;
+}
+
+/* Match the other navbar icons */
+
+.nc-navbar-theme-toggle .theme_toggle_icon,
+.nc-navbar-theme-toggle:hover .theme_toggle_icon {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: inherit;
+  transform: none !important;
+}
+
+.nc-navbar-theme-toggle .theme_toggle_icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Keep keyboard focus accessible */
+
+.theme_toggle.nc-navbar-theme-toggle:focus-visible {
+  outline: 2px solid var(--nc-primary);
+  outline-offset: 2px;
+}
