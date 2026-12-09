@@ -811,3 +811,146 @@ Register Page
 .nc-reset-card .nc-register-prompt {
   margin-top: 25px;
 }
+
+/* DASHBOARD AUTH DESIGN MATCHING */
+
+.nc-auth-layout {
+  background: var(--nc-page-bg, var(--nc-bg-primary));
+  color: var(--nc-text-primary);
+  font-family: var(--nc-font, "Roboto", sans-serif);
+}
+
+/* Branding panel */
+
+.nc-auth-brand-panel {
+  background: var(--nc-bg-card);
+  border-color: var(--nc-border);
+}
+
+.nc-brand-logo {
+  font-weight: 800;
+}
+
+.nc-brand-icon {
+  background: var(--nc-primary);
+  color: #0F172B;
+}
+
+.nc-brand-feature strong {
+  font-weight: 700;
+}
+
+/* Login card */
+
+.nc-login-card {
+  background: var(--nc-bg-card);
+  border: 1px solid var(--nc-border);
+  border-radius: 16px;
+  box-shadow: var(--nc-shadow-card);
+}
+
+.nc-login-heading h1 {
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 700;
+}
+
+.nc-login-heading p {
+  font-size: 14px;
+  color: var(--nc-text-secondary);
+}
+
+/* Form labels and inputs */
+
+.nc-form-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nc-input-wrapper .nc-form-input {
+  background: var(--nc-input-bg);
+  color: var(--nc-text-primary);
+  border: 1px solid var(--nc-input-border);
+  border-radius: 10px;
+  font-size: 14px;
+  min-height: 52px;
+}
+
+.nc-form-input::placeholder {
+  color: var(--nc-input-placeholder);
+  opacity: 1;
+}
+
+.nc-input-wrapper .nc-form-input:focus {
+  border-color: var(--nc-primary);
+  box-shadow: var(--nc-input-focus-ring);
+}
+
+.nc-input-wrapper .nc-form-input[aria-invalid="true"] {
+  border-color: var(--nc-error);
+}
+
+.nc-input-wrapper .nc-form-input[aria-invalid="true"]:focus {
+  border-color: var(--nc-error);
+  box-shadow: 0 0 0 3px rgb(251 44 54 / 13%);
+}
+
+.nc-input-wrapper:focus-within .nc-input-icon {
+  color: var(--nc-primary);
+}
+
+/* Solid stationary login button */
+
+.nc-login-button {
+  background: #00B8DB;
+  background-image: none;
+  color: #0F172B;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  min-height: 52px;
+  transform: none;
+  box-shadow: var(--nc-button-shadow);
+
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    opacity 200ms ease;
+}
+
+.nc-login-button:hover:not(:disabled) {
+  background: #0092B8;
+  color: #0F172B;
+  border-color: #0092B8;
+  transform: none;
+  box-shadow: var(--nc-button-shadow);
+}
+
+.nc-login-button:active:not(:disabled) {
+  transform: none;
+}
+
+.nc-login-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Secondary text */
+
+.nc-forgot-link {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.nc-login-security {
+  font-size: 12px;
+}
+
+.nc-register-prompt {
+  font-size: 13px;
+}
+
+.nc-password-toggle {
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
