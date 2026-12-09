@@ -156,33 +156,7 @@ const Footer = ({ onNewsletterSubmit, socialLinks = {} }) => {
               exciting deals.
             </p>
             <br />
-            <form
-              onSubmit={handleNewsletterSubmit}
-              className="nc-newsletter-form"
-            >
-              <i
-                className="fa-regular fa-envelope nc-newsletter-envelope"
-                aria-hidden="true"
-              />
 
-              <input
-                type="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                placeholder="Your email address"
-                aria-label="Email address for newsletter"
-                required
-              />
-
-              <button
-                type="submit"
-                disabled={!onNewsletterSubmit}
-                aria-label="Subscribe to newsletter"
-                title="Subscribe"
-              >
-                <i className="fa-solid fa-arrow-right" aria-hidden="true" />
-              </button>
-            </form>
           </div>
         </div>
 
