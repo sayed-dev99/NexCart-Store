@@ -117,7 +117,23 @@ const ShopPage = () => {
     });
   }
 
-  const categories = availableCategories;
+  // Keep default departments alongside API categories.
+  const defaultCategories = [
+    { value: "sports", label: "Sports" },
+    { value: "home", label: "Home" },
+    { value: "accessories", label: "Accessories" },
+  ];
+
+  const categories = [
+    ...availableCategories,
+    ...defaultCategories.filter(
+      (item) =>
+        !availableCategories.some(
+          (category) =>
+            category.value.toLowerCase() === item.value.toLowerCase()
+        )
+    ),
+  ];
 
   const hasActiveFilters = Boolean(
     selectedCategory || selectedBrand || debouncedSearch || minPrice || maxPrice || sort,
