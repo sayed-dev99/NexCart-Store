@@ -27,7 +27,7 @@ const ShippingAddressSelector = ({
         <button
           type="button"
           onClick={onAdd}
-          className="inline-flex items-center gap-2 rounded-xl border border-(--nc-primary)/40 bg-(--nc-primary)/10 px-4 py-2.5 text-sm font-bold text-(--nc-primary) transition hover:bg-(--nc-primary)/15"
+          className="nc-checkout-add-address inline-flex items-center gap-2 rounded-xl border border-(--nc-primary)/70 bg-(--nc-primary)/25 px-4 py-2.5 text-sm font-bold transition-colors hover:bg-(--nc-primary)/35"
         >
           <Plus size={16} />
           Add address
