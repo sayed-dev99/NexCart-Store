@@ -29,7 +29,13 @@ const FaqPage = () => {
           </section>
         </ScrollReveal>
         <section className="grid gap-5 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:items-start">
-          <ScrollReveal className="rounded-2xl border border-[var(--nc-primary)]/20 bg-[var(--nc-primary)]/8 p-6"><p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--nc-primary)]">{filteredItems.length} answers</p><h2 className="mt-3 text-2xl font-black tracking-tight text-[var(--nc-text-primary)]">A calmer way to find your next step.</h2><p className="mt-3 text-sm leading-7 text-[var(--nc-text-secondary)]">Answers are based on the storefront’s connected customer features and documented API capabilities.</p></ScrollReveal>
+          <ScrollReveal className="rounded-2xl border border-[var(--nc-primary)]/50 bg-[var(--nc-primary)]/20 p-6">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#007A99] dark:text-[#67E8F9]">
+              {filteredItems.length} answers
+            </p>
+          <h2 className="mt-3 text-xl font-black tracking-tight text-[var(--nc-text-primary)] xl:whitespace-nowrap">
+                      A calmer way to find your next step.
+                    </h2><p className="mt-3 text-sm leading-7 text-[var(--nc-text-secondary)]">Answers are based on the storefront’s connected customer features and documented API capabilities.</p></ScrollReveal>
           <div>{filteredItems.length > 0 ? <FAQAccordion items={filteredItems} /> : <div className="rounded-2xl border border-[var(--nc-border)] bg-[var(--nc-bg-card)] p-8 text-center"><i className="fa-solid fa-compass text-2xl text-[var(--nc-primary)]" aria-hidden="true" /><h2 className="mt-4 text-lg font-bold text-[var(--nc-text-primary)]">No matching answers</h2><p className="mt-2 text-sm text-[var(--nc-text-secondary)]">Try a broader search term or choose another category.</p></div>}</div>
         </section>
       </div>

@@ -43,19 +43,18 @@ const NewsletterSection = () => {
                 onSubmit={handleSubmit}
                 className="mx-auto mt-9 flex max-w-xl flex-col gap-3 rounded-2xl bg-white p-2 sm:flex-row sm:rounded-full"
               >
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  placeholder="Enter your email address"
-                  className="min-w-0 flex-1 rounded-xl px-5 py-3 text-sm text-slate-900 outline-none placeholder:text-slate-400 sm:rounded-full"
-                  aria-label="Email address"
-                />
-
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                placeholder="Enter your email address"
+                className="min-w-0 flex-1 rounded-full! px-5 py-3 text-sm text-slate-900 outline-none placeholder:text-slate-400"
+                aria-label="Email address"
+              />
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-950 px-7 py-3 text-sm font-bold text-white transition hover:bg-slate-800 sm:rounded-full"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-7 py-3 text-sm font-bold text-white transition hover:bg-slate-800 sm:rounded-full"
                 >
                   Subscribe
                   <ArrowRight size={17} />
