@@ -39,7 +39,7 @@ const Navbar = () => {
 
   return (
     <header className="sticky top-0 z-50 w-full backdrop-blur-xl border-b border-[var(--nc-border)] bg-[var(--nc-navbar-bg)] shadow-[var(--nc-navbar-shadow)]">
-      <div className="mx-auto flex min-h-[76px] max-w-7xl items-center gap-4 px-4 py-3 lg:gap-5 lg:px-6">
+      <div className="nc-navbar-row mx-auto flex min-h-[76px] max-w-7xl flex-nowrap items-center gap-2 px-4 py-3 xl:gap-5 xl:px-6">
         {/* Logo */}
         <div className="shrink-0">
           <Logo />
@@ -48,7 +48,7 @@ const Navbar = () => {
         {/* Desktop Navigation */}
         <nav
           aria-label="Main navigation"
-          className="hidden min-w-0 flex-1 items-center justify-center gap-1 lg:flex xl:gap-2"
+          className="nc-navbar-navigation hidden min-w-0 flex-1 items-center justify-center gap-1 md:flex xl:gap-2"
         >
           {navigationLinks.map((link) => (
             <NavLink
@@ -70,7 +70,7 @@ const Navbar = () => {
         </nav>
 
         {/* Desktop Search + Actions */}
-        <div className="hidden shrink-0 items-center justify-end gap-3 lg:flex">
+        <div className="nc-navbar-actions ml-auto hidden shrink-0 items-center justify-end gap-2 md:flex xl:ml-0">
           <SearchBar
             value={searchValue}
             onChange={setSearchValue}
@@ -81,7 +81,7 @@ const Navbar = () => {
         </div>
 
         {/* Mobile Navigation */}
-        <div className="ml-auto lg:hidden">
+        <div className="ml-auto md:hidden">
           <MobileMenu
             searchValue={searchValue}
             onSearchChange={setSearchValue}

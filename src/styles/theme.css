@@ -828,3 +828,69 @@ html[data-theme="dark"] {
 
   --nc-toggle-border: #8195A8;
 }
+
+/* SINGLE ROW RESPONSIVE NAVBAR */
+
+header .nc-navbar-row {
+  flex-wrap: nowrap;
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+
+  header .nc-navbar-row {
+    gap: 8px !important;
+    padding-inline: 12px !important;
+  }
+
+  header .nc-navbar-navigation {
+    gap: 2px !important;
+    border: none !important;
+    padding-top: 0 !important;
+  }
+
+  header .nc-navbar-link {
+    padding-inline: 8px !important;
+    gap: 5px !important;
+    font-size: 12px !important;
+    white-space: nowrap;
+  }
+
+  header .nc-navbar-link > span:first-child {
+    width: 20px !important;
+    min-width: 20px !important;
+    height: 20px !important;
+  }
+
+  header .nc-navbar-link i {
+    font-size: 18px !important;
+  }
+
+  header .nc-navbar-link svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  header .nc-navbar-actions {
+    gap: 5px !important;
+  }
+
+  header .nc-navbar-actions button,
+  header .nc-navbar-actions a {
+    padding: 6px !important;
+  }
+
+  header .nc-navbar-actions svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  header .nc-navbar-row > a:first-child {
+    max-width: 130px;
+    flex-shrink: 1;
+  }
+
+  header .nc-navbar-row > a:first-child img {
+    max-width: 100%;
+    object-fit: contain;
+  }
+}
