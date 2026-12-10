@@ -51,6 +51,12 @@ img {
 }
 
 
+
+.Toastify__toast-container--top-right {
+  top: 90px !important;
+}
+
+
 @theme {
   --font-sans: "Roboto", sans-serif;
 }

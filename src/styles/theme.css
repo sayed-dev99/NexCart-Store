@@ -52,6 +52,25 @@
   --nc-toggle-glow: rgba(0, 184, 219, 0.2);
   --nc-toggle-indicator-bg: rgba(0, 184, 219, 0.12);
 
+
+
+
+/* PROFILE WARNING COLOR CONTRAST */
+
+:root {
+  --nc-profile-warning-text: #FCD34D;
+  --nc-profile-warning-bg: #382E1B;
+  --nc-profile-warning-border: #92702C;
+}
+
+[data-theme="light"] {
+  --nc-profile-warning-text: #92400E;
+  --nc-profile-warning-bg: #FFF3D6;
+  --nc-profile-warning-border: #D4A34A;
+}
+
+
+
   /* Radius */
   --nc-radius-sm: 8px;
   --nc-radius-md: 12px;
@@ -894,3 +913,4 @@ header .nc-navbar-row {
     object-fit: contain;
   }
 }
+

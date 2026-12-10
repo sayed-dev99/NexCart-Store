@@ -12,7 +12,7 @@ const HomeHero = () => {
       <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2">
         <div>
           <ScrollReveal>
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[var(--nc-primary)]/30 bg-[var(--nc-primary)]/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[var(--nc-primary)]">
+            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-cyan-700/40 bg-cyan-700/20 px-4 py-2 text-xs font-bold uppercase tracking-widest text-cyan-900 dark:border-cyan-400/40 dark:bg-cyan-900/50 dark:text-cyan-100">
               <Sparkles size={15} />
               Your premium shopping destination
             </div>

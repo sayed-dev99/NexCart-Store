@@ -232,9 +232,9 @@ const ShopPage = () => {
                 something that makes everyday better.
               </p>
             </div>
-            <div className="relative hidden h-20 w-20 shrink-0 items-center justify-center rounded-2xl border border-[var(--nc-primary)]/20 bg-[var(--nc-primary)]/5 text-[var(--nc-primary)] sm:flex">
-              <PackageSearch size={39} strokeWidth={1.4} />
-            </div>
+              <div className="relative hidden h-20 w-20 shrink-0 items-center justify-center rounded-2xl border border-[var(--nc-primary)]/40 bg-[var(--nc-primary)]/10 text-[#007A99] sm:flex">
+                <PackageSearch size={39} strokeWidth={2} />
+              </div>
           </div>
         </section>
 
