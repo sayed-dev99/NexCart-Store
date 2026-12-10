@@ -548,3 +548,55 @@
   outline: 2px solid var(--nc-primary);
   outline-offset: 4px;
 }
+
+
+
+
+/* COMPACT FOOTER SPACING */
+
+.nc-footer {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.nc-footer .nc-footer-container {
+  padding-top: 24px !important;
+  padding-bottom: 0 !important;
+}
+
+.nc-footer .nc-footer-main {
+  padding-top: 0 !important;
+  padding-bottom: 20px !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.nc-footer .nc-footer-bottom {
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.nc-footer-copyright,
+.nc-footer-legal,
+.nc-footer-made {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+
+
+@media (max-width: 767px) {
+  .nc-footer .nc-footer-container {
+    padding-top: 20px !important;
+  }
+
+  .nc-footer .nc-footer-main {
+    padding-bottom: 16px !important;
+  }
+
+  .nc-footer .nc-footer-bottom {
+    padding-block: 12px !important;
+  }
+}
