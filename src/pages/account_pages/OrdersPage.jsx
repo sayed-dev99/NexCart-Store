@@ -1,4 +1,4 @@
-import { AlertCircle, Package, RefreshCw, ShoppingBag } from "lucide-react";
+import { AlertCircle, RefreshCw, ShoppingBag } from "lucide-react";
 import { generatePath } from "react-router-dom";
 
 import useOrders from "../../hooks/useOrders";
@@ -34,9 +34,6 @@ const OrdersPage = () => {
           <header>
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
             <div>
-              <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--nc-primary)]/10 text-[var(--nc-primary)]">
-                <Package size={23} />
-              </div>
 
               <h1 className="text-2xl font-bold tracking-tight text-[var(--nc-text-primary)] sm:text-3xl">
                 My Orders
