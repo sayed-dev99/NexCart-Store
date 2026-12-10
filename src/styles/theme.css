@@ -813,3 +813,18 @@ select[aria-label="Sort products"] {
 [data-theme="dark"] select[aria-label="Sort products"] {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F8FAFC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
+
+/* DARK MODE GLOBAL BORDER CONTRAST */
+
+html[data-theme="dark"] {
+  --nc-border: #8195A8;
+  --nc-border-hover: #A5B4C3;
+
+  --nc-card-border: #8195A8;
+  --nc-category-card-border: #8195A8;
+
+  --nc-input-border: #8195A8;
+  --nc-input-hover-border: #A5B4C3;
+
+  --nc-toggle-border: #8195A8;
+}
