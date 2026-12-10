@@ -172,4 +172,8 @@ const Footer = ({ socialLinks = {} }) => {
   );
 };
 
+
+
+
+
 export default Footer;
