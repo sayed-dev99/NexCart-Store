@@ -585,8 +585,6 @@
   margin-bottom: 0 !important;
 }
 
-
-
 @media (max-width: 767px) {
   .nc-footer .nc-footer-container {
     padding-top: 20px !important;
@@ -599,4 +597,24 @@
   .nc-footer .nc-footer-bottom {
     padding-block: 12px !important;
   }
+}
+
+
+
+/* EXTRA COMPACT FOOTER BOTTOM */
+
+.nc-footer .nc-footer-bottom {
+  padding: 6px 0 !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  align-items: center;
+}
+
+.nc-footer .nc-footer-copyright,
+.nc-footer .nc-footer-legal,
+.nc-footer .nc-footer-made {
+  margin: 4px !important;
+  padding: 4px !important;
+  line-height: 1.4 !important;
 }
