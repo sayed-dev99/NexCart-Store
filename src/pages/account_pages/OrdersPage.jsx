@@ -39,7 +39,7 @@ const OrdersPage = () => {
                 My Orders
               </h1>
 
-              <p className="mt-2 max-w-lg text-sm leading-6 text-[var(--nc-text-secondary)]">
+              <p className="mt-2 max-w-full text-sm leading-6 text-[var(--nc-text-secondary)]">
                 Keep track of your purchases, follow deliveries, and manage your
                 orders in one place.
               </p>
