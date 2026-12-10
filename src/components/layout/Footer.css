@@ -618,3 +618,58 @@
   padding: 4px !important;
   line-height: 1.4 !important;
 }
+
+
+
+
+
+
+
+/* FOOTER SOCIAL MEDIA HOVER */
+
+.nc-footer .nc-social-link {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none !important;
+
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.nc-footer .nc-social-link:has(.fa-instagram) {
+  --social-hover-color: #E1306C;
+}
+
+.nc-footer .nc-social-link:has(.fa-facebook-f) {
+  --social-hover-color: #1877F2;
+}
+
+.nc-footer .nc-social-link:has(.fa-x-twitter) {
+  --social-hover-color: #0F172B;
+}
+
+.nc-footer .nc-social-link:has(.fa-youtube) {
+  --social-hover-color: #FF0000;
+}
+
+.nc-footer .nc-social-link:hover {
+  background: var(--social-hover-color) !important;
+  border-color: var(--social-hover-color) !important;
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.nc-footer .nc-social-link:hover i {
+  color: #FFFFFF !important;
+  transform: none !important;
+}
+
+/* Dark mode — X icon */
+
+[data-theme="dark"] .nc-social-link:has(.fa-x-twitter) {
+  --social-hover-color: #64748B;
+}
