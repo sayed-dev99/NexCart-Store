@@ -55,19 +55,7 @@
 
 
 
-/* PROFILE WARNING COLOR CONTRAST */
 
-:root {
-  --nc-profile-warning-text: #FCD34D;
-  --nc-profile-warning-bg: #382E1B;
-  --nc-profile-warning-border: #92702C;
-}
-
-[data-theme="light"] {
-  --nc-profile-warning-text: #92400E;
-  --nc-profile-warning-bg: #FFF3D6;
-  --nc-profile-warning-border: #D4A34A;
-}
 
 
 
@@ -914,3 +902,16 @@ header .nc-navbar-row {
   }
 }
 
+/* PROFILE WARNING COLOR CONTRAST */
+
+:root {
+  --nc-profile-warning-text: #FCD34D;
+  --nc-profile-warning-bg: #382E1B;
+  --nc-profile-warning-border: #92702C;
+}
+
+[data-theme="light"] {
+  --nc-profile-warning-text: #92400E;
+  --nc-profile-warning-bg: #FFF3D6;
+  --nc-profile-warning-border: #D4A34A;
+}

@@ -198,16 +198,16 @@ const AddressSectionContent = ({ addresses = [], userId }) => {
       </div>
 
       {/* LocalStorage information */}
-      <div className="mb-5 flex items-start gap-3 rounded-xl border border-amber-400/20 bg-amber-400/5 p-3">
-        <Info size={17} className="mt-0.5 shrink-0 text-amber-400" />
+      <div className="mb-5 flex items-start gap-3 rounded-xl border border-[var(--nc-profile-warning-border)] bg-[var(--nc-profile-warning-bg)] p-3">
+        <Info size={17} className="mt-0.5 shrink-0 text-[var(--nc-profile-warning-text)]" />
 
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-xs font-extrabold text-amber-300">
+            <p className="text-xs font-extrabold text-[var(--nc-profile-warning-text)]">
               Temporary local address management
             </p>
 
-            <span className="rounded-full border border-amber-400/20 bg-amber-400/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-amber-300">
+            <span className="rounded-full border border-[var(--nc-profile-warning-border)] bg-[var(--nc-profile-warning-bg)] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[var(--nc-profile-warning-text)]">
               LocalStorage
             </span>
           </div>

@@ -37,10 +37,10 @@ const AddressCard = ({ address, index, onEdit, onDelete, onSetDefault }) => {
       </div>
 
       {/* LocalStorage indicator */}
-      <div className="mt-3 inline-flex items-center gap-1.5 rounded-md border border-amber-400/15 bg-amber-400/5 px-2 py-1">
-        <HardDrive size={11} className="text-amber-400" />
+      <div className="mt-3 inline-flex items-center gap-1.5 rounded-md border border-[var(--nc-profile-warning-border)] bg-[var(--nc-profile-warning-bg)] px-2 py-1">
+        <HardDrive size={11} className="text-[var(--nc-profile-warning-text)]" />
 
-        <span className="text-[9px] font-bold text-amber-300">
+        <span className="text-[9px] font-bold text-[var(--nc-profile-warning-text)]">
           Saved in this browser
         </span>
       </div>

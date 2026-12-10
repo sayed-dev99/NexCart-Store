@@ -149,11 +149,11 @@ const ShippingAddressSelector = ({
         </div>
       )}
 
-      <p className="rounded-xl border border-amber-400/20 bg-amber-400/5 px-4 py-3 text-xs leading-5 text-amber-300">
-        <strong>Address storage:</strong> Your delivery addresses are currently
-        saved in this browser for your account. They are not being synchronized
-        with the backend yet.
-      </p>
+        <p className="rounded-xl border border-[var(--nc-profile-warning-border)] bg-[var(--nc-profile-warning-bg)] px-4 py-3 text-xs leading-5 text-[var(--nc-profile-warning-text)]">
+          <strong>Address storage:</strong> Your delivery addresses are currently
+          saved in this browser for your account. They are not being synchronized
+          with the backend yet.
+        </p>
     </section>
   );
 };
