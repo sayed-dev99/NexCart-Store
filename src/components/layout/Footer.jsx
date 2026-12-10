@@ -1,12 +1,10 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 
 import Logo from "../common/Logo";
 import "./Footer.css";
 import { ROUTES } from "../../routes/routePaths";
 
-const Footer = ({ onNewsletterSubmit, socialLinks = {} }) => {
-  const [email, setEmail] = useState("");
+const Footer = ({ socialLinks = {} }) => {
 
   const currentYear = new Date().getFullYear();
 
@@ -56,17 +54,6 @@ const Footer = ({ onNewsletterSubmit, socialLinks = {} }) => {
     },
   ];
 
-  // Handle newsletter submission.
-  const handleNewsletterSubmit = (event) => {
-    event.preventDefault();
-
-    const trimmedEmail = email.trim();
-
-    if (!trimmedEmail || !onNewsletterSubmit) return;
-
-    onNewsletterSubmit(trimmedEmail);
-    setEmail("");
-  };
 
   return (
     <footer className="nc-footer">
