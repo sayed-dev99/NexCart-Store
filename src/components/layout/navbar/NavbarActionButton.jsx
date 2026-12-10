@@ -25,16 +25,16 @@ const NavbarActionButton = ({
         bg-[var(--nc-bg-card)]
         text-[var(--nc-text-secondary)]
         shadow-sm
-        transition-all duration-200
-        hover:-translate-y-0.5
+        transition-colors duration-200
+
         hover:border-[var(--nc-primary)]
         hover:bg-[var(--nc-primary-soft)]
         hover:text-[var(--nc-primary)]
         focus-visible:outline-none
         focus-visible:ring-2
         focus-visible:ring-[var(--nc-primary)]/60
-        motion-safe:active:translate-y-0
-        motion-safe:active:scale-95
+
+
         ${className}
       `}
     >

@@ -55,7 +55,7 @@ const ProfileMenu = () => {
         onClick={() => setIsOpen((current) => !current)}
         aria-label={`Open account menu for ${name}`}
         aria-expanded={isOpen}
-        className="group flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-card)] text-[var(--nc-primary)] shadow-sm transition hover:-translate-y-0.5 hover:border-[var(--nc-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nc-primary)]/60"
+        className="group flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-card)] text-[var(--nc-primary)] shadow-sm transition-colors duration-200  hover:border-[var(--nc-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nc-primary)]/60"
       >
         <UserAvatar user={user} size="sm" className="rounded-lg" />
         <span className="sr-only">{name}</span>
