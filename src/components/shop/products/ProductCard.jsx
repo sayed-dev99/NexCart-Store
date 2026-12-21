@@ -200,27 +200,43 @@ const ProductCard = ({ product }) => {
         </div>
 
         {/* Price */}
-        <div className="mt-4 flex flex-wrap items-baseline gap-2">
-          <span className="text-lg font-extrabold text-[var(--nc-primary)]">
-            {money(currentPrice)}
-          </span>
-
-          {discount > 0 && (
-            <span className="text-xs text-[var(--nc-text-muted)] line-through">
-              {money(product.price)}
+          <div className="mt-4 flex flex-wrap items-baseline gap-2">
+            <span className="text-lg font-extrabold text-[var(--nc-primary)]">
+              {money(currentPrice)}
             </span>
-          )}
-        </div>
+
+            {discount > 0 && (
+              <span className="text-xs text-[var(--nc-text-muted)] line-through">
+                {money(product.price)}
+              </span>
+            )}
+          </div>
 
         {/* Product Actions */}
-        <div className="mt-5 flex items-center gap-2">
-          <AddToCartButton product={product} className="flex-1" />
+        <div className="mt-auto flex items-center gap-2 pt-5">
+          <AddToCartButton
+            product={product}
+            className="
+              flex-1
+              min-w-0
+              !h-10
+              !min-h-10
+              !px-2
+              !py-0
+              !gap-1.5
+              !text-xs
+              whitespace-nowrap
+            "
+          />
 
-          <ShareProductButton product={product} />
+          <ShareProductButton
+            product={product}
+            className="shrink-0"
+          />
         </div>
-      </div>
-    </article>
-  );
-};
+                </div>
+              </article>
+            );
+          };
 
 export default ProductCard;
